@@ -306,6 +306,21 @@ class TestStrictDataEntrySuite(unittest.TestCase):
             with zipfile.ZipFile(out_zip, "r") as zf:
                 self.assertIn("audit manifest.json", zf.namelist())
 
+            # verify-batch should PASS on untouched outputs
+            # Note: name column holds 'أحمد_العلي' while filled value is verbatim 'أحمد_العلي'
+            rv_ok = run_cli("verify-batch", str(out_dir))
+            self.assertEqual(rv_ok.returncode, 0, rv_ok.stderr + rv_ok.stdout)
+
+            # Tamper one output file -> verify-batch must catch SHA-256 mismatch
+            tampered = out_dir / "شهادة أحمد العلي.docx"
+            d_t = Document(tampered)
+            d_t.paragraphs[0].text = "تم التعديل"
+            d_t.save(tampered)
+            rv_bad = run_cli("verify-batch", str(out_dir))
+            self.assertEqual(rv_bad.returncode, 1)
+            self.assertIn("FILE_SHA256_MISMATCH", rv_bad.stdout)
+            self.assertIn("VALUE_NOT_FOUND", rv_bad.stdout)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

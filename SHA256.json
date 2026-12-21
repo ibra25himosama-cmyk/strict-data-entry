@@ -20,6 +20,7 @@
   "handwriting_metrics_round10.json": "b195fa64d8c8f2ee8318057d82942b0599d72f0a914d585d9e9bbf70196ec21f",
   "handwriting_round10.py": "0463a052af18b9353766d3016e0f23de939a8463adce8ef828bf687daa6b80ab",
   "handwriting_round6.py": "df7c899ca1e303862c851fab39347ccb41f6cdc1714bf28ab9d85ac037dba6e5",
+  "install.ps1": "5f272264fc723cc7a5124e35bb32b9d7d7985362b8de20c67846dececf6b041b",
   "install.sh": "6cfd6db6494e8fae5d18949d9eacd948a7ce43afc3f41c17643e1eca6c5eaafc",
   "mrz_icao9303.py": "8c3bbb45130f8a292cfbc7521a62abbce00b0f2c4d5557db12e097563c91ebff",
   "npz_json_loader.py": "2bbf13b8fb97dfd513c40591ec88be2e97c05b8346087aefd9f5e43a3b8a21f6",
@@ -123,13 +124,14 @@
   "scripts/self_test.py": "2f3e0c0cecbb8fbbfb7a0f9743d9949b8bc64efe13a26ce6adea43c4e45f217a",
   "scripts/smart_fill_pdf.py": "75d48d076307617cb2d0987e1ff56691c8689f5191d26a59ff14d751110516e0",
   "scripts/smart_text_parser.py": "492a83647b93a9409bd285cd75118aaf4f14d5c168f6d244ac3f75a3d1b1325c",
-  "scripts/strict_entry.py": "80a6b7017b5e9d152c1bde894eef67b1304197dd327582444aedc8a3915d64ab",
+  "scripts/strict_entry.py": "3681d0ab9980167f9ca0e5eecd8b8df821a9f8a59689f62765fb0b45143c28ac",
   "scripts/template_vault.py": "e76b7ad4358be1174a138366df4cd53b7df5c2847d2fa04c44e90cd199ebc546",
   "scripts/unified_data_forms.py": "4cfee2e5ffa624f3884425471c232162f7910534ebcc296b7adcc5442c59e917",
   "scripts/validate.py": "55c7069d5938d3a45ba0c8b74e1b17009b7f8561bf1f7de12920a4bc221f7f12",
   "scripts/validate_ids.py": "a0c51f450a3c28bdf9f98547faa35a0d19994580e660d68d3b25a4960c5f4718",
   "scripts/validate_kuwait.py": "0101cd2654bbbf303bf6da5c5fbee7da4d0b8e7176fe001be82a6a652ea58cf6",
   "scripts/validate_schema.py": "52ae4d5fa71e7302719e078eca45635fe7d0f4b8513d5fa86fdffd16eb0014f9",
+  "scripts/verify_batch.py": "ac0c95f528140990da3b7a2368ab6d0577f833381cb5a1e0a6cbca01eda88957",
   "scripts/verify_data_entry.py": "43cee4fbd4e0b5722453b3fd9fe292ebbba91eeab73b40b60502206cf3aa20f9",
   "self_test.py": "388ed7d5f977b93a0f5887fedb6c26d39e4ef61c1b4dd3832aa55fdebad705d7",
   "templates/baladia_form1_sample.json": "65b182d3c717fed4157231e065d06f99dad4bae9a55c26766f2a2f1469f4011f",
@@ -144,5 +146,5 @@
   "test_smartforms_suite.py": "8e45ae2309045872b097767c942ee3f1d71b257e757847aa81fba16e1478b743",
   "tests/humanizer_self_test.py": "ad76a4140626dacbd222ffe52defa00be7d43350642b8ea216ab8880b891cdb2",
   "tests/ocr_self_test.py": "c5499ee6c75fbd716f2d5eff6cd7e64c25cafaefa836814b6cc798b704114491",
-  "tests/test_suite.py": "097b55ac086292f90aafb88c9497c1ca9f0ce2efc6be88178c4aabf6cf9d7620"
+  "tests/test_suite.py": "7bd88136e521afee735630064848b310e93f0ae140d0a8952b8bca2da4a07a96"
 }
