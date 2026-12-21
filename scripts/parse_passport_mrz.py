@@ -176,6 +176,7 @@ def parse_td3(lines: list[str], current_year: int) -> dict[str, Any]:
             "issuing_state": issuing_state,
             "surname": surname,
             "given_names": given_names,
+            "full_name": " ".join(part for part in (given_names, surname) if part),
             "document_number": doc_num_raw.replace("<", ""),
             "document_number_raw": doc_num_raw,
             "nationality": nationality,
@@ -224,6 +225,7 @@ def parse_td2(lines: list[str], current_year: int) -> dict[str, Any]:
             "issuing_state": issuing_state,
             "surname": surname,
             "given_names": given_names,
+            "full_name": " ".join(part for part in (given_names, surname) if part),
             "document_number": doc_num_raw.replace("<", ""),
             "document_number_raw": doc_num_raw,
             "nationality": nationality,
@@ -274,6 +276,7 @@ def parse_td1(lines: list[str], current_year: int) -> dict[str, Any]:
             "issuing_state": issuing_state,
             "surname": surname,
             "given_names": given_names,
+            "full_name": " ".join(part for part in (given_names, surname) if part),
             "document_number": doc_num_raw.replace("<", ""),
             "document_number_raw": doc_num_raw,
             "nationality": nationality,
@@ -320,6 +323,14 @@ def validate_field_domains(fmt: str, lines: list[str], fields: dict[str, Any]) -
     if re.search(r"<{4,}[A-Z0-9]<{2,}$", name_line):
         domain_flags.append(
             f"SUSPICIOUS_FILLER_NOISE: isolated character inside trailing '<' fillers on name line {name_line!r}"
+        )
+
+    # Detect MRZ name truncation (ICAO limit reached with no trailing '<' filler)
+    name_field_raw = lines[0][5:] if fmt in ("TD3", "TD2") else lines[2]
+    if name_field_raw and not name_field_raw.endswith("<"):
+        domain_flags.append(
+            f"POSSIBLE_NAME_TRUNCATION: {fmt} name field filled all {len(name_field_raw)} chars with no trailing '<' filler; "
+            "verify complete full name from passport Visual Zone (data page)."
         )
 
     return domain_flags
@@ -381,6 +392,7 @@ def main() -> int:
     parser.add_argument("--text", default=None, help="Raw MRZ text (2 or 3 lines).")
     parser.add_argument("--ocr-lang", default="eng", help="OCR language for image passports (default: eng for MRZ).")
     parser.add_argument("--current-year", type=int, default=None, help="Reference year for 2-digit YY pivot.")
+    parser.add_argument("--full-name-viz", default=None, help="Full name from passport Visual Zone (data page) to verify against MRZ.")
     parser.add_argument("--arabize-name", action="store_true", help="Attach advisory Arabic transliteration (review required).")
     parser.add_argument("--json-report", action="store_true", help="Output structured JSON report.")
     args = parser.parse_args()
@@ -420,10 +432,21 @@ def main() -> int:
     if args.text is not None:
         result = parse_mrz_text(raw_text, current_year=args.current_year, source_warnings=warnings)
 
+    if args.full_name_viz and result.get("fields"):
+        viz_clean = re.sub(r"\s+", " ", args.full_name_viz).strip()
+        result["fields"]["full_name_viz"] = viz_clean
+        mrz_full = re.sub(r"\s+", " ", result["fields"].get("full_name", "")).strip()
+        if viz_clean.upper() != mrz_full.upper():
+            result["flags"].append(
+                f"VIZ_MRZ_NAME_MISMATCH: viz={viz_clean!r} vs mrz={mrz_full!r} "
+                "(use Visual Zone for complete/non-truncated name after confirming visually)"
+            )
+            result["all_checks_valid"] = False
+
     if args.arabize_name and result.get("fields"):
         from transliterate_ar import transliterate_name  # noqa: E402
 
-        full_latin = f"{result['fields'].get('given_names', '')} {result['fields'].get('surname', '')}".strip()
+        full_latin = result["fields"].get("full_name_viz") or result["fields"].get("full_name", "")
         tr = transliterate_name(full_latin)
         result["arabic_name_suggested"] = tr["arabic_suggested"]
         result["arabic_name_review_required"] = True

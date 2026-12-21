@@ -363,6 +363,32 @@ class TestStrictDataEntrySuite(unittest.TestCase):
             row2 = {headers[i]: ws.cell(2, i + 1).value for i in range(len(headers))}
             self.assertEqual(row2["arabic_review_required"], "YES")
             self.assertIn("إريكسون", row2["arabic_name_suggested"])
+            self.assertEqual(row2["full_name"], "ANNA MARIA ERIKSSON")
+
+    def test_passport_full_name_and_truncation(self) -> None:
+        # 39-char full-length name field with NO trailing '<' -> POSSIBLE_NAME_TRUNCATION
+        line1 = "P<KWTALMUTAIRI<<MOHAMMED<AHMED<ABDULLAHSAQER"
+        assert len(line1) == 44
+        line2 = "L898902C36KWT7408122M3004159<<<<<<<<<<<<<<00"
+        r = run_cli("passport", "--text", f"{line1}\n{line2}", "--current-year", "2026", "--json-report")
+        res = json.loads(r.stdout)
+        self.assertEqual(res["fields"]["full_name"], "MOHAMMED AHMED ABDULLAHSAQER ALMUTAIRI")
+        self.assertTrue(any("POSSIBLE_NAME_TRUNCATION" in f for f in res["flags"]))
+
+        # VIZ mismatch flag check on valid TD3
+        td3_ok = (
+            "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\n"
+            "L898902C36UTO7408122F1204159ZE184226B<<<<<10"
+        )
+        rv = run_cli(
+            "passport", "--text", td3_ok, "--current-year", "2026",
+            "--full-name-viz", "ANNA MARIA SOPHIA ERIKSSON", "--json-report",
+        )
+        self.assertEqual(rv.returncode, 1)
+        rv_res = json.loads(rv.stdout)
+        self.assertEqual(rv_res["fields"]["full_name"], "ANNA MARIA ERIKSSON")
+        self.assertEqual(rv_res["fields"]["full_name_viz"], "ANNA MARIA SOPHIA ERIKSSON")
+        self.assertTrue(any("VIZ_MRZ_NAME_MISMATCH" in f for f in rv_res["flags"]))
 
 
 if __name__ == "__main__":

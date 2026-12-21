@@ -31,6 +31,7 @@ BASE_COLUMNS = [
     "issuing_state",
     "surname",
     "given_names",
+    "full_name",
     "document_number",
     "nationality",
     "date_of_birth",
@@ -80,14 +81,18 @@ def process_file(
 
     fields: dict[str, Any] = res.get("fields", {})
     raw_lines: list[str] = res.get("raw_mrz", [])
+    given = str(fields.get("given_names", ""))
+    surname = str(fields.get("surname", ""))
+    full_name = str(fields.get("full_name", "") or " ".join(p for p in (given, surname) if p))
     record: dict[str, str] = {
         "source_file": path.name,
         "verification_status": "PASS" if res["all_checks_valid"] else "FAIL",
         "format": str(res.get("format", "")),
         "document_type": str(fields.get("document_type", "")),
         "issuing_state": str(fields.get("issuing_state", "")),
-        "surname": str(fields.get("surname", "")),
-        "given_names": str(fields.get("given_names", "")),
+        "surname": surname,
+        "given_names": given,
+        "full_name": full_name,
         "document_number": str(fields.get("document_number", "")),
         "nationality": str(fields.get("nationality", "")),
         "date_of_birth": "" if fields.get("date_of_birth") is None else str(fields.get("date_of_birth", "")),

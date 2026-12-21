@@ -92,7 +92,7 @@
   "scripts/audit_log.py": "ba17fb79e8f60f0e7d6e634c6c60b5544b37cf8115e4e834e814f07c81ec12df",
   "scripts/batch_diff_audit.py": "78b58a8618faa5480e16eea6b38a4f966f9f745044215719849b6249d1334db5",
   "scripts/batch_fill.py": "73b489c0f9d9d3028968cc701df793b2b44779375f007a803116c9203253da72",
-  "scripts/batch_passports_to_excel.py": "4c7774ebd1ef399e4ea0331256ac539ad19871937dcf82c08b1216b9fd9dfd55",
+  "scripts/batch_passports_to_excel.py": "c02b4af40cd07f8ef90458f9a5ded57d2941918afc6541ff362d0e5a060e6e86",
   "scripts/batch_runner.py": "c8be8c4f146a77c9db03e8b5f5874099c58b4f2c3f560009f9cef6f4032cf5c0",
   "scripts/bridge.py": "556a02fcbd9e8e1280fb99b352bcc3b563d931fffd5c5f821fe218feeb1480ce",
   "scripts/clean.py": "295d72da7aa4c55b85bb32a3e3c0f3f2ae2a685f1dfffe2ef7f145be51b65a31",
@@ -110,7 +110,7 @@
   "scripts/kuwait_tafqeet.py": "adccafbf85cfa1dcd43c26f86c7e53a52d2175c55e05e60a9e64a9342ad31ed3",
   "scripts/mrz_payload_preflight.py": "d184b6e87840ece668b41658b1a70ce1d4b3c0e8674203928d302012910668c3",
   "scripts/ocr_to_analysis.py": "1138e03f94a0535f930ec7e900925749b23f915c262c1954d98338ece299143d",
-  "scripts/parse_passport_mrz.py": "b73cdbe25d1eaa1bcd9331788d476594f499cd6168a2b01ac12bcdd315b73136",
+  "scripts/parse_passport_mrz.py": "db57d46eca3633fb7f94e8aa638918859aeeebd43d742e9c17f19c94946c6de0",
   "scripts/payload_preflight.py": "ca42a94bb31119661086196ee45601d90a2a03616061eb36e4583140ae8a527b",
   "scripts/pipeline_v8.py": "f3597b0362947df917061ee12bcfc315232b69b428e85facaac4e4099e6606f4",
   "scripts/portal_bundle_validator.py": "43ce86295c3106dc652a44ddf8c85851fb7bd83d866d6e6d4e818796b7beb4c7",
@@ -150,5 +150,5 @@
   "test_smartforms_suite.py": "8e45ae2309045872b097767c942ee3f1d71b257e757847aa81fba16e1478b743",
   "tests/humanizer_self_test.py": "ad76a4140626dacbd222ffe52defa00be7d43350642b8ea216ab8880b891cdb2",
   "tests/ocr_self_test.py": "c5499ee6c75fbd716f2d5eff6cd7e64c25cafaefa836814b6cc798b704114491",
-  "tests/test_suite.py": "4520e862737886b96df65dcf21971c0f28175d31a0038b4a394112cf95a67550"
+  "tests/test_suite.py": "336a13374bbce9201c02e05b4a6a837539d2dbd786bb8303f8771231e81a0caf"
 }
