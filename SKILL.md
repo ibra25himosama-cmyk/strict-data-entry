@@ -1,6 +1,6 @@
 ---
 name: strict-data-entry
-version: "3.2.0"
+version: "3.3.0"
 description: >-
   Unified superset replacing smartforms, ocr-universal-core, humanizer, and
   arabic-filenames. High-precision data entry, universal extraction (Office, ODF,

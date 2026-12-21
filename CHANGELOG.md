@@ -1,5 +1,12 @@
 # سجل الإصدارات (CHANGELOG)
 
+## v3.3.0 — 2026-12-21
+- إضافة أداة تعريب أسماء الجوازات اللاتينية الاستشاري `scripts/transliterate_ar.py` (`arabize-name`) مع تحذير مراجعة بشرية إلزامي (`review_required: true`).
+- إضافة قاموس أسماء خارجي قابل للتعديل `references/arabic_names_dict.json` وخيار `--dict`.
+- إضافة خيار `--arabize-name` في `parse_passport_mrz.py` و`batch_passports_to_excel.py` لإضافة عمودي `arabic_name_suggested` و`arabic_review_required`.
+- إضافة دليل الأمثلة العملية `references/usage-examples.md` وأزرار التصفية حسب الفئة في `dashboard.html`.
+- توسيع حزمة الاختبارات الآلية إلى `13` اختباراً ناجحاً (`152/152` بصمة `SHA-256`).
+
 ## v3.2.0 — 2026-12-21
 - إضافة مدقق نتائج التعبئة الجماعية `scripts/verify_batch.py` (`verify-batch`) لفحص بصمات `SHA-256` ومطابقة القيم الحرفية داخل كل ملف مولّد (`.docx`, `.xlsx`, `AcroForm PDF`).
 - إضافة مثبّت Windows PowerShell بسطر واحد `install.ps1`.
