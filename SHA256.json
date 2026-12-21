@@ -2,7 +2,7 @@
   ".github/workflows/ci.yml": "ee9ea4a4d2c547649e20b7077dd48b5f1dfca0af9003f115fa9b38436f7c5079",
   "INTEGRATION.md": "5d420edecc00a56c08a1851faefec81e82e2fb052934f59d6f97d4f1f7316b6c",
   "README.md": "e3523cce652a8de43dd8051c82b8e12e268635948c3bf6f3da0709ecbd69e6c7",
-  "SKILL.md": "c7770f6b1905348fe45ff75b9112a64a249df43fc15c55726604717cdf5d2398",
+  "SKILL.md": "1a213699cf1d5191155e49b4f246a676e3381fc492f3f3ff915858ebd35198ce",
   "advanced.py": "58f834f41106ca49deccb0885f041b1a07cdcfe4d42b3992ec984c8213930803",
   "arabic_forms_v23.py": "228403edd55c1e371b48f6ddabdef9c4192ad8db8d65c80feebb182107cf0f1d",
   "arabic_text_integrity.py": "a8e6f07e2832b2ee79d7db4fb4dbf02784838b7ea0d4bc0b80db26482850d287",
@@ -20,6 +20,7 @@
   "handwriting_metrics_round10.json": "b195fa64d8c8f2ee8318057d82942b0599d72f0a914d585d9e9bbf70196ec21f",
   "handwriting_round10.py": "0463a052af18b9353766d3016e0f23de939a8463adce8ef828bf687daa6b80ab",
   "handwriting_round6.py": "df7c899ca1e303862c851fab39347ccb41f6cdc1714bf28ab9d85ac037dba6e5",
+  "install.sh": "6cfd6db6494e8fae5d18949d9eacd948a7ce43afc3f41c17643e1eca6c5eaafc",
   "mrz_icao9303.py": "8c3bbb45130f8a292cfbc7521a62abbce00b0f2c4d5557db12e097563c91ebff",
   "npz_json_loader.py": "2bbf13b8fb97dfd513c40591ec88be2e97c05b8346087aefd9f5e43a3b8a21f6",
   "ocr_core.py": "9c75cd7625838e31612e2d8fc45bf91ccfbcb4d432625d433db157fe24da7c10",
@@ -86,6 +87,7 @@
   "scripts/audit_gate.py": "15621ca64098444627f8c8fbd938429be1c2f5b49e64d4bceba78d710632d712",
   "scripts/audit_log.py": "ba17fb79e8f60f0e7d6e634c6c60b5544b37cf8115e4e834e814f07c81ec12df",
   "scripts/batch_diff_audit.py": "78b58a8618faa5480e16eea6b38a4f966f9f745044215719849b6249d1334db5",
+  "scripts/batch_fill.py": "73b489c0f9d9d3028968cc701df793b2b44779375f007a803116c9203253da72",
   "scripts/batch_passports_to_excel.py": "fcb0235fe61f52a997a592ea6f9866d2357c7680cb7fd7b0c42fb453339c79ff",
   "scripts/batch_runner.py": "c8be8c4f146a77c9db03e8b5f5874099c58b4f2c3f560009f9cef6f4032cf5c0",
   "scripts/bridge.py": "556a02fcbd9e8e1280fb99b352bcc3b563d931fffd5c5f821fe218feeb1480ce",
@@ -121,7 +123,7 @@
   "scripts/self_test.py": "2f3e0c0cecbb8fbbfb7a0f9743d9949b8bc64efe13a26ce6adea43c4e45f217a",
   "scripts/smart_fill_pdf.py": "75d48d076307617cb2d0987e1ff56691c8689f5191d26a59ff14d751110516e0",
   "scripts/smart_text_parser.py": "492a83647b93a9409bd285cd75118aaf4f14d5c168f6d244ac3f75a3d1b1325c",
-  "scripts/strict_entry.py": "9d494769bde18e23441199af469e8b6ac1f6a00343709d03dd566a9f311538d9",
+  "scripts/strict_entry.py": "80a6b7017b5e9d152c1bde894eef67b1304197dd327582444aedc8a3915d64ab",
   "scripts/template_vault.py": "e76b7ad4358be1174a138366df4cd53b7df5c2847d2fa04c44e90cd199ebc546",
   "scripts/unified_data_forms.py": "4cfee2e5ffa624f3884425471c232162f7910534ebcc296b7adcc5442c59e917",
   "scripts/validate.py": "55c7069d5938d3a45ba0c8b74e1b17009b7f8561bf1f7de12920a4bc221f7f12",
@@ -142,5 +144,5 @@
   "test_smartforms_suite.py": "8e45ae2309045872b097767c942ee3f1d71b257e757847aa81fba16e1478b743",
   "tests/humanizer_self_test.py": "ad76a4140626dacbd222ffe52defa00be7d43350642b8ea216ab8880b891cdb2",
   "tests/ocr_self_test.py": "c5499ee6c75fbd716f2d5eff6cd7e64c25cafaefa836814b6cc798b704114491",
-  "tests/test_suite.py": "f960dae4fe260069d53c0f49979a565b044e246160ebd390bbb477f66a2610d0"
+  "tests/test_suite.py": "097b55ac086292f90aafb88c9497c1ca9f0ce2efc6be88178c4aabf6cf9d7620"
 }

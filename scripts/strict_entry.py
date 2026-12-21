@@ -79,6 +79,7 @@ COMMANDS: dict[str, tuple[Path, list[str]]] = {
     "ocr-to-analysis": (SCRIPTS_DIR / "ocr_to_analysis.py", []),
     "humanize-lint": (SCRIPTS_DIR / "humanizer_lint.py", []),
     "rename": (SCRIPTS_DIR / "rename_arabic.py", []),
+    "batch-fill": (SCRIPTS_DIR / "batch_fill.py", []),
 }
 
 

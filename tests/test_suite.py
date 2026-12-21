@@ -265,6 +265,47 @@ class TestStrictDataEntrySuite(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
         self.assertEqual(r.stdout.strip(), "إشعارات خصم نوفمبر 2026 Q4 نهائي.pdf")
 
+    def test_batch_fill(self) -> None:
+        import zipfile
+        from docx import Document
+
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d)
+            data_csv = p / "rows.csv"
+            data_csv.write_text(
+                "name,id\n"
+                "أحمد_العلي,00412\n"
+                "فاطمة_سالم,00413\n",
+                encoding="utf-8",
+            )
+            tpl_doc = p / "tpl.docx"
+            doc = Document()
+            doc.add_paragraph("الاسم: {{name}} | الرقم: {{id}}")
+            doc.save(tpl_doc)
+
+            out_dir = p / "out"
+            out_zip = p / "bundle.zip"
+            r = run_cli(
+                "batch-fill",
+                str(data_csv),
+                str(tpl_doc),
+                str(out_dir),
+                "--name-col", "name",
+                "--prefix", "شهادة",
+                "--zip", str(out_zip),
+                "--json-report",
+            )
+            self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
+            res = json.loads(r.stdout)
+            self.assertEqual(res["generated_count"], 2)
+            self.assertEqual(res["error_count"], 0)
+            names = [f["output_file"] for f in res["files"]]
+            self.assertIn("شهادة أحمد العلي.docx", names)
+            self.assertIn("شهادة فاطمة سالم.docx", names)
+            self.assertTrue(out_zip.exists())
+            with zipfile.ZipFile(out_zip, "r") as zf:
+                self.assertIn("audit manifest.json", zf.namelist())
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
