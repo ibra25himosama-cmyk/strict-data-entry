@@ -1,0 +1,415 @@
+{
+  "schema": "smartforms-templates-vault-index-v1",
+  "privacy_note": "ملف خاص ببيئة المستخدم المحلية — يُحذف أو يُفرّغ قبل أي مشاركة خارجية للمهارة.",
+  "vault": {
+    "name": "04 Templates",
+    "folder_id": "",
+    "url": "https://drive.google.com/drive/folders/<CONFIGURE_DRIVE_FOLDER_ID>",
+    "read_only": true,
+    "allow_modify_drive": false,
+    "allow_upload_drive": false,
+    "indexed_at": "2026-12-06T13:50:00+03:00"
+  },
+  "templates": [
+    {
+      "key": "jawazat",
+      "title": "نموذج جوازات.pdf",
+      "ext": "pdf",
+      "size_bytes": 1947446,
+      "local_bundled_path": "references/namoudhaj_jawazat.pdf",
+      "drive_file_id": "",
+      "aliases": [
+        "نموذج جوازات",
+        "جوازات",
+        "إقامة",
+        "اقامه",
+        "تجديد إقامة",
+        "نقل إقامة",
+        "سمة دخول جوازات",
+        "jawazat",
+        "residency"
+      ]
+    },
+    {
+      "key": "isdar_rukhsat_qiyada",
+      "title": "نموذج إصدار رخصة قيادة.pdf",
+      "ext": "pdf",
+      "size_bytes": 368246,
+      "local_bundled_path": "references/isdar_rukhsat_qiyada.pdf",
+      "drive_file_id": "",
+      "aliases": [
+        "إصدار رخصة قيادة",
+        "اصدار رخصه قياده",
+        "رخصة قيادة جديدة",
+        "استمارة قيادة",
+        "driving license issue"
+      ]
+    },
+    {
+      "key": "tajdeed_rukhsat_qiyada",
+      "title": "تجديد رخصة قيادة.pdf",
+      "ext": "pdf",
+      "size_bytes": 1007068,
+      "local_bundled_path": "references/tajdeed_rukhsat_qiyada.pdf",
+      "drive_file_id": "",
+      "aliases": [
+        "تجديد رخصة قيادة",
+        "تجديد رخصه قياده",
+        "بدل فاقد رخصة",
+        "driving license renewal"
+      ]
+    },
+    {
+      "key": "istilam_user_dakhiliya",
+      "title": "استلام يوزر داخلية.docx",
+      "ext": "docx",
+      "size_bytes": 21394,
+      "local_bundled_path": "references/istilam_user_dakhiliya.docx",
+      "drive_file_id": "",
+      "aliases": [
+        "استلام يوزر داخلية",
+        "استلام يوزر الداخليه",
+        "يوزر داخلية",
+        "moi user receipt"
+      ]
+    },
+    {
+      "key": "iqrar_user_dakhiliya",
+      "title": "اقرار يوزر داخلية.docx",
+      "ext": "docx",
+      "size_bytes": 17896,
+      "local_bundled_path": "references/iqrar_user_dakhiliya.docx",
+      "drive_file_id": "",
+      "aliases": [
+        "إقرار يوزر داخلية",
+        "اقرار يوزر داخليه",
+        "تعهد يوزر داخلية",
+        "moi user declaration"
+      ]
+    },
+    {
+      "key": "iqrar_ziyara",
+      "title": "اقرار زيارة.docx",
+      "ext": "docx",
+      "size_bytes": 35945,
+      "local_bundled_path": "references/iqrar_ziyara.docx",
+      "drive_file_id": "",
+      "aliases": [
+        "إقرار زيارة",
+        "اقرار زياره",
+        "تعهد زيارة",
+        "تأشيرة زيارة",
+        "visit declaration"
+      ]
+    },
+    {
+      "key": "talab_ijaza",
+      "title": "طلب اجازة.docx",
+      "ext": "docx",
+      "size_bytes": 19281,
+      "local_bundled_path": "references/talab_ijaza.docx",
+      "drive_file_id": "",
+      "aliases": [
+        "طلب إجازة",
+        "طلب اجازه",
+        "إجازة سنوية",
+        "اجازة موظف",
+        "leave request"
+      ]
+    },
+    {
+      "key": "kitab_khasm",
+      "title": "كتاب خصم.docx",
+      "ext": "docx",
+      "size_bytes": 14206,
+      "local_bundled_path": "references/kitab_khasm.docx",
+      "drive_file_id": "",
+      "aliases": [
+        "كتاب خصم",
+        "خصم راتب",
+        "إشعار خصم",
+        "deduction letter"
+      ]
+    },
+    {
+      "key": "tasreeh_anshita_tijariya",
+      "title": "تصريح أنشطة تجارية.pdf",
+      "ext": "pdf",
+      "size_bytes": 1005232,
+      "local_bundled_path": "references/vault_templates/tasreeh_anshita_tijariya.pdf",
+      "drive_file_id": "",
+      "aliases": [
+        "تصريح أنشطة تجارية",
+        "تصريح انشطه تجاريه",
+        "أنشطة تجارية",
+        "تجارة",
+        "commercial activities permit"
+      ]
+    },
+    {
+      "key": "shahadat_ratib_ar",
+      "title": "شهاده راتب عربي جديد.docx",
+      "ext": "docx",
+      "size_bytes": 17894,
+      "local_bundled_path": "references/vault_templates/shahadat_ratib_ar.docx",
+      "drive_file_id": "",
+      "aliases": [
+        "شهادة راتب عربي",
+        "شهاده راتب عربي جديد",
+        "شهادة راتب",
+        "راتب عربي",
+        "salary certificate arabic"
+      ]
+    },
+    {
+      "key": "shahadat_ratib_en",
+      "title": "شهاده راتب انجليزي.docx",
+      "ext": "docx",
+      "size_bytes": 12759,
+      "local_bundled_path": "references/vault_templates/shahadat_ratib_en.docx",
+      "drive_file_id": "",
+      "aliases": [
+        "شهادة راتب إنجليزي",
+        "شهاده راتب انجليزي",
+        "salary certificate",
+        "salary certificate english"
+      ]
+    },
+    {
+      "key": "aqd_amal_ar",
+      "title": "عقد عمل عربي.docx",
+      "ext": "docx",
+      "size_bytes": 80338,
+      "local_bundled_path": "references/vault_templates/aqd_amal_ar.docx",
+      "drive_file_id": "",
+      "aliases": [
+        "عقد عمل عربي",
+        "عقد عمل",
+        "employment contract arabic"
+      ]
+    },
+    {
+      "key": "aqd_amal_ar_en",
+      "title": "عقد عمل عربي انجليزي.docx",
+      "ext": "docx",
+      "size_bytes": 84404,
+      "local_bundled_path": "references/vault_templates/aqd_amal_ar_en.docx",
+      "drive_file_id": "",
+      "aliases": [
+        "عقد عمل عربي انجليزي",
+        "عقد عمل عربي إنجليزي",
+        "عقد عمل ثنائي اللغة",
+        "bilingual employment contract"
+      ]
+    },
+    {
+      "key": "aqd_amal_muaddal",
+      "title": "عقد العمل المعدل.docx",
+      "ext": "docx",
+      "size_bytes": 78344,
+      "local_bundled_path": "references/vault_templates/aqd_amal_muaddal.docx",
+      "drive_file_id": "",
+      "aliases": [
+        "عقد العمل المعدل",
+        "عقد عمل معدل",
+        "amended employment contract"
+      ]
+    },
+    {
+      "key": "aqd_amal_farigh",
+      "title": "عقد عمل فارغ.docx",
+      "ext": "docx",
+      "size_bytes": 77369,
+      "local_bundled_path": "references/vault_templates/aqd_amal_farigh.docx",
+      "drive_file_id": "",
+      "aliases": [
+        "عقد عمل فارغ",
+        "blank employment contract"
+      ]
+    },
+    {
+      "key": "talab_simat_dukhul",
+      "title": "طلب اصدار سمة دخول.docx",
+      "ext": "docx",
+      "size_bytes": 14398,
+      "local_bundled_path": "references/vault_templates/talab_simat_dukhul.docx",
+      "drive_file_id": "",
+      "aliases": [
+        "طلب إصدار سمة دخول",
+        "طلب اصدار سمة دخول",
+        "سمة دخول",
+        "تأشيرة دخول",
+        "entry visa request"
+      ]
+    },
+    {
+      "key": "talab_simat_dukhul_sample",
+      "title": "طلب اصدار سمة دخول - ام دي راسيدول إسلام (1).docx",
+      "ext": "docx",
+      "size_bytes": 14398,
+      "local_bundled_path": null,
+      "drive_file_id": "",
+      "aliases": [
+        "طلب اصدار سمة دخول راسيدول",
+        "سمة دخول نموذج مثال"
+      ]
+    },
+    {
+      "key": "itimad_tawqee_muroor",
+      "title": "اعتماد توقيع مرور 2018 ح.docx",
+      "ext": "docx",
+      "size_bytes": 23703,
+      "local_bundled_path": "references/vault_templates/itimad_tawqee_muroor.docx",
+      "drive_file_id": "",
+      "aliases": [
+        "اعتماد توقيع مرور",
+        "اعتماد توقيع",
+        "توقيع مرور",
+        "traffic signature authorization"
+      ]
+    },
+    {
+      "key": "taahud_mudeer_jadeed",
+      "title": "كتاب تعهد مدير جديد.docx",
+      "ext": "docx",
+      "size_bytes": 18939,
+      "local_bundled_path": "references/vault_templates/taahud_mudeer_jadeed.docx",
+      "drive_file_id": "",
+      "aliases": [
+        "كتاب تعهد مدير جديد",
+        "تعهد مدير جديد",
+        "new manager undertaking"
+      ]
+    },
+    {
+      "key": "taahud_mudeer_sabiq",
+      "title": "تعهد المدير السابق.docx",
+      "ext": "docx",
+      "size_bytes": 20543,
+      "local_bundled_path": "references/vault_templates/taahud_mudeer_sabiq.docx",
+      "drive_file_id": "",
+      "aliases": [
+        "تعهد المدير السابق",
+        "مدير سابق",
+        "previous manager undertaking"
+      ]
+    },
+    {
+      "key": "naql_milkiyat_alama_tijariya",
+      "title": "نقل ملكية علامة تجارية مسجلة.docx",
+      "ext": "docx",
+      "size_bytes": 13592,
+      "local_bundled_path": "references/vault_templates/naql_milkiyat_alama_tijariya.docx",
+      "drive_file_id": "",
+      "aliases": [
+        "نقل ملكية علامة تجارية",
+        "علامة تجارية مسجلة",
+        "trademark transfer"
+      ]
+    },
+    {
+      "key": "mahdar_ijtima_mudeer",
+      "title": "محضر اجتماع مدير بنفس النشاط.docx",
+      "ext": "docx",
+      "size_bytes": 17695,
+      "local_bundled_path": "references/vault_templates/mahdar_ijtima_mudeer.docx",
+      "drive_file_id": "",
+      "aliases": [
+        "محضر اجتماع مدير بنفس النشاط",
+        "محضر اجتماع مدير",
+        "محضر اجتماع",
+        "manager meeting minutes"
+      ]
+    },
+    {
+      "key": "gharamat_mustafeed_feeli",
+      "title": "غرامة مستفيد فعلي.docx",
+      "ext": "docx",
+      "size_bytes": 11583,
+      "local_bundled_path": "references/vault_templates/gharamat_mustafeed_feeli.docx",
+      "drive_file_id": "",
+      "aliases": [
+        "غرامة مستفيد فعلي",
+        "غرامه مستفيد فعلي",
+        "تظلم غرامة مستفيد فعلي",
+        "المستفيد الفعلي",
+        "beneficial owner fine"
+      ]
+    },
+    {
+      "key": "mahdar_ijtima_jamiya_umumiya",
+      "title": "محضر اجتماع الجمعية العمومية.docx",
+      "ext": "docx",
+      "size_bytes": 19460,
+      "local_bundled_path": "references/vault_templates/mahdar_ijtima_jamiya_umumiya.docx",
+      "drive_file_id": "",
+      "aliases": [
+        "محضر اجتماع الجمعية العمومية",
+        "محضر اجتماع الجمعيه العموميه",
+        "الجمعية العمومية الغير عادية",
+        "محضر الشركاء",
+        "general assembly minutes"
+      ]
+    },
+    {
+      "key": "paci_iqrar_sakan",
+      "title": "إقرار سكن للوافدين - المعلومات المدنية.pdf",
+      "ext": "pdf",
+      "size_bytes": 193661,
+      "local_bundled_path": "references/vault_templates/paci_iqrar_sakan.pdf",
+      "drive_file_id": "",
+      "aliases": [
+        "إقرار سكن",
+        "اقرار سكن",
+        "إقرار السكن",
+        "المعلومات المدنية",
+        "paci address declaration"
+      ]
+    },
+    {
+      "key": "pifss_form_102_bayanat_furu",
+      "title": "نموذج بيانات الفروع لأصحاب الأعمال استمارة 102.pdf",
+      "ext": "pdf",
+      "size_bytes": 302072,
+      "local_bundled_path": "references/vault_templates/pifss_form_102_bayanat_furu.pdf",
+      "drive_file_id": "",
+      "aliases": [
+        "بيانات الفروع",
+        "استمارة 102",
+        "استمارة رقم 102",
+        "التأمينات الاجتماعية",
+        "pifss form 102"
+      ]
+    },
+    {
+      "key": "baladia_form_1_ittila",
+      "title": "نموذج 1 طلب الاطلاع على المعلومات - بلدية الكويت.pdf",
+      "ext": "pdf",
+      "size_bytes": 184768,
+      "local_bundled_path": "references/vault_templates/baladia_form_1_ittila.pdf",
+      "drive_file_id": "",
+      "aliases": [
+        "طلب الاطلاع",
+        "نموذج 1 بلدية",
+        "بلدية الكويت",
+        "حق الاطلاع بلدية",
+        "municipality form 1"
+      ]
+    },
+    {
+      "key": "moj_grievance",
+      "title": "نموذج تظلم من قرار رفض أو عدم الرد - وزارة العدل.pdf",
+      "ext": "pdf",
+      "size_bytes": 83183,
+      "local_bundled_path": "references/vault_templates/moj_grievance.pdf",
+      "drive_file_id": "",
+      "aliases": [
+        "نموذج تظلم وزارة العدل",
+        "تظلم من قرار رفض",
+        "تظلم العدل",
+        "moj grievance",
+        "grievance"
+      ]
+    }
+  ]
+}

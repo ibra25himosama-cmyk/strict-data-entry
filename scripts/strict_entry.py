@@ -1,16 +1,32 @@
 #!/usr/bin/env python3
 """
-Unified CLI entry point for the strict-data-entry skill toolkit.
+Unified CLI entry point for strict-data-entry v2.0 (Universal Forms + Data Entry + Kuwait Official Forms).
 
-Subcommands:
-  extract          Extract data verbatim from any supported document/image/folder.
+Universal Data Entry & Extraction:
+  extract          Extract data verbatim from any Office/ODF/PDF/HTML/XML/RTF/EML/MD/TXT/Image folder.
   verify           Compare source vs target verbatim (table or text mode).
   validate         Validate tabular data against a JSON schema.
   validate-id      Verify Kuwait Civil ID, IBAN (MOD-97), GCC phone, or email.
-  passport         Parse & verify a single ICAO Doc 9303 passport/ID MRZ.
-  passports-batch  Batch-export a folder of passports to Excel (.xlsx) or CSV.
-  fill             Fill {{placeholder}} values in a .docx or .xlsx template.
+  passport         Parse & verify ICAO Doc 9303 passport/ID MRZ (TD3/TD2/TD1).
+  passports-batch  Batch-export a folder of passports to Excel (.xlsx '@') or CSV.
+  fill             Fill {{placeholder}} values in any Word (.docx) or Excel (.xlsx) template.
+  fill-pdf         Inspect or fill ANY fillable AcroForm PDF with read-back verification.
   audit            Run verification and append a SHA-256 JSONL audit entry.
+
+Kuwait Official Forms & SmartForms Suite (27 templates + 10 authorities):
+  gateway          Dispatch the full 47-tool Kuwait forms gateway (gateway.py).
+  doctor           Run full diagnostics on templates, schemas, modules, and SHA-256 integrity.
+  preflight        Validate fill-payload/v1 or batch-fill-payload/v1 before filling.
+  post-qa          Run deterministic post-fill QA on PDF/DOCX/XBRL outputs.
+  portal-bundle    Validate Sahel / As'hal / MOI / MOCI portal attachment bundles.
+  templates        Browse and inspect the 27-template Kuwait official vault.
+  tafqeet          Convert numeric amounts into Arabic words (KWD/Fils).
+  fees             Calculate Kuwait residency & civil ID fees.
+  sanitize         Sanitize CSV/Excel exports against formula injection.
+  expiry-audit     Audit document/passport/residency expiry dates.
+  dedup            Audit duplicate entity records across datasets.
+  reconcile        Reconcile invoice totals and records.
+  xbrl             Patch Qayd / XBRL financial form packages.
 
 Usage:
     python3 strict_entry.py <subcommand> [args...]
@@ -23,25 +39,44 @@ import sys
 from pathlib import Path
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
+ROOT_DIR = SCRIPTS_DIR.parent
 
-COMMANDS = {
-    "extract": "extract_office_pdf.py",
-    "verify": "verify_data_entry.py",
-    "validate": "validate_schema.py",
-    "validate-id": "validate_ids.py",
-    "passport": "parse_passport_mrz.py",
-    "passports-batch": "batch_passports_to_excel.py",
-    "fill": "fill_template.py",
-    "audit": "audit_log.py",
+COMMANDS: dict[str, tuple[Path, list[str]]] = {
+    # Universal toolkit
+    "extract": (SCRIPTS_DIR / "extract_office_pdf.py", []),
+    "verify": (SCRIPTS_DIR / "verify_data_entry.py", []),
+    "validate": (SCRIPTS_DIR / "validate_schema.py", []),
+    "validate-id": (SCRIPTS_DIR / "validate_ids.py", []),
+    "passport": (SCRIPTS_DIR / "parse_passport_mrz.py", []),
+    "passports-batch": (SCRIPTS_DIR / "batch_passports_to_excel.py", []),
+    "fill": (SCRIPTS_DIR / "fill_template.py", []),
+    "fill-pdf": (SCRIPTS_DIR / "smart_fill_pdf.py", []),
+    "audit": (SCRIPTS_DIR / "audit_log.py", []),
+    # Kuwait official forms & SmartForms suite
+    "gateway": (ROOT_DIR / "gateway.py", []),
+    "doctor": (SCRIPTS_DIR / "pipeline_v8.py", ["doctor"]),
+    "preflight": (SCRIPTS_DIR / "payload_preflight.py", []),
+    "post-qa": (SCRIPTS_DIR / "post_fill_qa.py", []),
+    "portal-bundle": (SCRIPTS_DIR / "portal_bundle_validator.py", []),
+    "templates": (SCRIPTS_DIR / "template_vault.py", []),
+    "tafqeet": (SCRIPTS_DIR / "kuwait_tafqeet.py", []),
+    "fees": (SCRIPTS_DIR / "kuwait_fees.py", []),
+    "sanitize": (SCRIPTS_DIR / "sanitize_export.py", []),
+    "expiry-audit": (SCRIPTS_DIR / "expiry_audit.py", []),
+    "dedup": (SCRIPTS_DIR / "entity_dedup_audit.py", []),
+    "reconcile": (SCRIPTS_DIR / "reconcile_invoices.py", []),
+    "xbrl": (SCRIPTS_DIR / "qayd_xbrl_patcher.py", []),
 }
 
 
 def print_help() -> None:
-    print("strict-data-entry unified CLI")
+    print("strict-data-entry v2.0 unified CLI")
     print("Usage: python3 strict_entry.py <command> [args...]\n")
     print("Commands:")
-    for cmd, script in COMMANDS.items():
-        print(f"  {cmd:<16} -> scripts/{script}")
+    for cmd, (path, extra) in COMMANDS.items():
+        rel = path.relative_to(ROOT_DIR)
+        suffix = f" {' '.join(extra)}" if extra else ""
+        print(f"  {cmd:<16} -> {rel}{suffix}")
 
 
 def main() -> int:
@@ -50,14 +85,14 @@ def main() -> int:
         return 0
 
     sub = sys.argv[1]
-    script_name = COMMANDS.get(sub)
-    if not script_name:
+    spec = COMMANDS.get(sub)
+    if not spec:
         print(f"Unknown command: {sub!r}\n", file=sys.stderr)
         print_help()
         return 2
 
-    target = SCRIPTS_DIR / script_name
-    proc = subprocess.run([sys.executable, str(target), *sys.argv[2:]])
+    target, prefix_args = spec
+    proc = subprocess.run([sys.executable, "-B", str(target), *prefix_args, *sys.argv[2:]])
     return proc.returncode
 
 

@@ -1,0 +1,19 @@
+{
+  "schema": "kuwait-forms-master/batch-records/v1",
+  "template_id": "shahadat_ratib_ar",
+  "naming_rule": "arabic_full_name_spaces_only",
+  "records": [
+    {
+      "full_name_ar": "فهد سالم العلي",
+      "civil_id": "290051501233",
+      "salary_kwd": "850.500",
+      "iban": "KW81CBKU0000000000001234560101"
+    },
+    {
+      "full_name_ar": "منى خالد حسن",
+      "civil_id": "285010100138",
+      "salary_kwd": "720.000",
+      "iban": "KW81CBKU0000000000001234560101"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "smartforms/paci-sakan-sample/v1",
+  "area": "حولي",
+  "block": "4",
+  "street": "ابن خلدون",
+  "building": "18",
+  "floor": "3",
+  "unit_no": "12",
+  "unit_type": "شقة",
+  "paci_building_no": "12345678",
+  "paci_unit_no": "87654321",
+  "person_1_name": "أحمد محمد علي العتيبي",
+  "person_1_civil_id": "285010100138",
+  "person_1_phone": "99887766",
+  "concerned_name": "أحمد محمد علي العتيبي",
+  "concerned_civil_id": "285010100138",
+  "concerned_phone": "99887766",
+  "doc_date": "18/12/2026"
+}

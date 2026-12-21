@@ -1,0 +1,41 @@
+{
+  "fields": {
+    "civil_id": {
+      "aliases": [
+        "الرقم المدني",
+        "Civil ID"
+      ],
+      "identifier": true,
+      "required": true,
+      "digits": true,
+      "pattern": "[0-9]{12}",
+      "kuwait_civil_id": true
+    },
+    "residency_type": {
+      "aliases": [
+        "نوع الإقامة",
+        "Residency Type"
+      ]
+    },
+    "expiry_date": {
+      "aliases": [
+        "تاريخ انتهاء الإقامة",
+        "Expiry Date"
+      ],
+      "digits": true,
+      "date_format": "%Y-%m-%d",
+      "expiry": true,
+      "required": true
+    },
+    "employer": {
+      "aliases": [
+        "جهة العمل",
+        "Employer"
+      ]
+    }
+  },
+  "unique_key": [
+    "civil_id"
+  ],
+  "date_order": []
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "kuwait-forms-master/fill-payload/v1",
+  "source_skill": "data-entry-master",
+  "form_id": "namoudhaj_jawazat",
+  "portal_target": "sahel",
+  "payload": {
+    "full_name_ar": "خالد سالم العلي",
+    "full_name_en": "KHALED SALEM ALALI",
+    "civil_id": "285010100138",
+    "passport_no": "K1234567",
+    "iban": "KW81CBKU0000000000001234560101",
+    "sponsor_name": ""
+  },
+  "leave_blank_fields": [
+    "sponsor_name"
+  ]
+}

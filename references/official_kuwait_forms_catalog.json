@@ -1,0 +1,364 @@
+{
+  "schema": "smartforms-official-kuwait-forms-catalog-v1",
+  "updated_at": "2026-12-18",
+  "scope": "Official Kuwaiti government forms directory (.gov.kw), unified digital portals, and cross-reference to bundled smartforms local vault templates.",
+  "central_portals": {
+    "kgo_forms_ar": "https://e.gov.kw/sites/kgoarabic/Pages/OtherTopics/Forms.aspx",
+    "kgo_forms_en": "https://e.gov.kw/sites/kgoenglish/Pages/OtherTopics/Forms.aspx",
+    "unified_platforms": [
+      {
+        "code": "sahel",
+        "name_ar": "تطبيق سهل",
+        "name_en": "Sahel",
+        "audience": "الأفراد (المواطنون والمقيمون)"
+      },
+      {
+        "code": "sahel_business",
+        "name_ar": "تطبيق سهل أعمال",
+        "name_en": "Sahel Business",
+        "audience": "الشركات والمفوضون بالتوقيع"
+      },
+      {
+        "code": "ashal",
+        "name_ar": "بوابة أسهل",
+        "name_en": "Ashal (manpower.gov.kw)",
+        "audience": "أصحاب الأعمال والعمالة في القطاع الأهلي"
+      },
+      {
+        "code": "hawyti",
+        "name_ar": "تطبيق هويتي",
+        "name_en": "Kuwait Mobile ID (Hawyti)",
+        "audience": "الهوية الرقمية والتوقيع الإلكتروني"
+      },
+      {
+        "code": "kbc",
+        "name_ar": "مركز الكويت للأعمال",
+        "name_en": "Kuwait Business Center (kbc.gov.kw)",
+        "audience": "تأسيس الشركات والتراخيص التجارية"
+      }
+    ]
+  },
+  "authorities": [
+    {
+      "code": "moi",
+      "name_ar": "وزارة الداخلية",
+      "name_en": "Ministry of Interior (MOI)",
+      "official_urls": [
+        "https://www.moi.gov.kw/main/eservices/residence",
+        "https://www.moi.gov.kw/main/eservices/residence/services",
+        "https://www.moi.gov.kw/main/content/docs/residence/residence.pdf"
+      ],
+      "digital_portals": [
+        "Sahel",
+        "Sahel Business",
+        "moi.gov.kw"
+      ],
+      "official_forms": [
+        "طلب الإقامة",
+        "تحويل الإقامة",
+        "طلب تأشيرة / سمة دخول",
+        "إصدار وتجديد واستبدال جواز السفر الكويتي",
+        "استخراج شهادة الجنسية (بدل فاقد / تالف)",
+        "طلب جنسية",
+        "إصدار وتجديد وبدل فاقد رخصة قيادة",
+        "شهادة لياقة طبية لرخصة قيادة",
+        "نموذج إبحار"
+      ],
+      "local_vault_template_keys": [
+        "jawazat",
+        "isdar_rukhsat_qiyada",
+        "tajdeed_rukhsat_qiyada",
+        "istilam_user_dakhiliya",
+        "iqrar_user_dakhiliya",
+        "iqrar_ziyara",
+        "talab_simat_dukhul",
+        "itimad_tawqee_muroor"
+      ],
+      "recommended_portal": "moi",
+      "required_attachments_ar": [
+        "صورة البطاقة المدنية (الوجهين)",
+        "صورة جواز السفر ساري المفعول",
+        "صورة شخصية بخلفية زرقاء (عند اللزوم)",
+        "اعتماد التوقيع للمنشآت (في معاملات الشركات)"
+      ]
+    },
+    {
+      "code": "paci",
+      "name_ar": "الهيئة العامة للمعلومات المدنية",
+      "name_en": "Public Authority for Civil Information (PACI)",
+      "official_urls": [
+        "https://e.gov.kw/sites/kgoarabic/Pages/OtherTopics/Forms.aspx",
+        "https://services.paci.gov.kw/pdf/Address-Declaration.pdf"
+      ],
+      "digital_portals": [
+        "Sahel",
+        "Hawyti",
+        "paci.gov.kw"
+      ],
+      "official_forms": [
+        "إقرار سكن",
+        "إقرار صاحب السكن بشأن إقامة أحد الأفراد بالوحدة السكنية",
+        "إقرار عمل",
+        "إقرار صحة الصورة",
+        "محضر تحقيق عن البطاقة المدنية المفقودة"
+      ],
+      "local_vault_template_keys": [
+        "paci_iqrar_sakan"
+      ],
+      "recommended_portal": "sahel",
+      "required_attachments_ar": [
+        "البطاقة المدنية الأصلية أو صورة الوجهين",
+        "عقد الإيجار أو وثيقة الملكية والرقم الآلي للعنوان",
+        "صورة البطاقة المدنية لصاحب السكن (لإقرار السكن)"
+      ]
+    },
+    {
+      "code": "pam",
+      "name_ar": "الهيئة العامة للقوى العاملة",
+      "name_en": "Public Authority of Manpower (PAM)",
+      "official_urls": [
+        "https://e.gov.kw/sites/kgoarabic/Pages/OtherTopics/Forms.aspx"
+      ],
+      "digital_portals": [
+        "Ashal (manpower.gov.kw)",
+        "Sahel Business"
+      ],
+      "official_forms": [
+        "تصريح وإذن العمل (إصدار / تجديد / إلغاء / تحويل)",
+        "المخالصة النهائية للسفر والتحويل خارج القطاع",
+        "إقرار استلام مستحقات مالية (عربي / أوردو)",
+        "إقرار وتعهد تسوية أجور العمالة",
+        "إضافة وتعديل رقم هاتف المفوض بالتوقيع",
+        "صرف العلاوة الاجتماعية وعلاوة الأولاد",
+        "الإقرار بعدم التعارض بين العمل والدراسة",
+        "تعهد إقرار بدل سكن",
+        "نماذج حق الاطلاع والتظلم",
+        "طلب فتح ملف / تقدير احتياج / هوية مندوب / رفع تغيب"
+      ],
+      "local_vault_template_keys": [
+        "aqd_amal_ar",
+        "aqd_amal_ar_en",
+        "aqd_amal_muaddal",
+        "aqd_amal_farigh"
+      ],
+      "recommended_portal": "ashal",
+      "required_attachments_ar": [
+        "البطاقة المدنية للعامل وصاحب العمل / المفوض",
+        "اعتماد التوقيع الصادر من القوى العاملة",
+        "عقد العمل الموقّع وإذن العمل الساري"
+      ]
+    },
+    {
+      "code": "pifss",
+      "name_ar": "المؤسسة العامة للتأمينات الاجتماعية",
+      "name_en": "Public Institution for Social Security (PIFSS)",
+      "official_urls": [
+        "https://www.pifss.gov.kw/sites/Ar/Pages/Services/ServiceDetails.aspx?SID=E2911byjdtt9vOSEXmhhrg==&PID=YYH9cYwZKl8mrS+LNcoYzQ==",
+        "https://www.pifss.gov.kw/Lists/Services/Attachments/214/%D8%A5%D8%B4%D8%B9%D8%A7%D8%B1%20%D8%A7%D9%84%D8%AA%D8%AD%D8%A7%D9%82%20%D9%88%D8%A7%D9%86%D8%AA%D9%87%D8%A7%D8%A1%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%85%D8%A4%D9%85%D9%86%20%D8%B9%D9%84%D9%8A%D9%87%20(%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9%20%D8%B1%D9%82%D9%85%20103).pdf",
+        "https://www.pifss.gov.kw/Lists/Services/Attachments/214/%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D9%81%D8%B1%D9%88%D8%B9%20%D9%84%D8%A3%D8%B5%D8%AD%D8%A7%D8%A8%20%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84%20%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9%20%D8%B1%D9%82%D9%85%20102.pdf"
+      ],
+      "digital_portals": [
+        "pifss.gov.kw",
+        "Sahel",
+        "Sahel Business"
+      ],
+      "official_forms": [
+        "طلب تسجيل صاحب عمل",
+        "بيانات الفروع لأصحاب الأعمال",
+        "إشعار التحاق / انتهاء خدمة مؤمن عليه",
+        "نموذج التوقيعات (باب ثالث)",
+        "ضم مدد الخدمة السابقة",
+        "طلب استبدال أثناء الخدمة",
+        "إقرار العلاوة الاجتماعية وتدرج المرتب",
+        "الاشتراك بصفحة أصحاب الأعمال الإلكترونية",
+        "تحديث بيانات أصحاب الأعمال"
+      ],
+      "local_vault_template_keys": [
+        "pifss_form_102_bayanat_furu"
+      ],
+      "recommended_portal": "pifss",
+      "required_attachments_ar": [
+        "صورة البطاقة المدنية للمؤمن عليه أو المفوض بالتوقيع",
+        "نموذج التوقيعات المعتمد لصاحب العمل",
+        "شهادة الراتب أو قرار التعيين / انتهاء الخدمة"
+      ]
+    },
+    {
+      "code": "moj",
+      "name_ar": "وزارة العدل",
+      "name_en": "Ministry of Justice (MOJ)",
+      "official_urls": [
+        "https://www.moj.gov.kw/AR/Pages/Templets_docs_moj.aspx",
+        "https://www.moj.gov.kw/AR/pages/eStateForms.aspx",
+        "https://www.moj.gov.kw/AR/Documents/HeadOffice/Grievance.pdf"
+      ],
+      "digital_portals": [
+        "moj.gov.kw",
+        "Sahel"
+      ],
+      "official_forms": [
+        "إثبات الملكية",
+        "إثبات التملك بالإرث والتخارج",
+        "التقايل",
+        "عقد الهبة والرجوع فيها",
+        "المبادلة",
+        "الدمج والفرز",
+        "البيع أو الهبة عن حق الرقبة أو الانتفاع أو السكن",
+        "نموذج تظلم من قرار رفض أو عدم الرد على الطلب"
+      ],
+      "local_vault_template_keys": [
+        "moj_grievance"
+      ],
+      "recommended_portal": "sahel",
+      "required_attachments_ar": [
+        "البطاقة المدنية لأطراف المعاملة",
+        "وثيقة الملكية أو المستندات القانونية المؤيدة للطلب",
+        "الوكالة الرسمية (في حال وجود وكيل)"
+      ]
+    },
+    {
+      "code": "moci",
+      "name_ar": "وزارة التجارة والصناعة",
+      "name_en": "Ministry of Commerce and Industry (MOCI)",
+      "official_urls": [
+        "https://e-com.moci.gov.kw/ECOMM/WebPages/login.aspx",
+        "https://patent.moci.gov.kw/PATENT/WebPages/INDUS_Publish.aspx"
+      ],
+      "digital_portals": [
+        "KBC (kbc.gov.kw)",
+        "e-com.moci.gov.kw",
+        "Sahel Business"
+      ],
+      "official_forms": [
+        "طباعة نماذج التراخيص والسجل التجاري",
+        "النماذج الصناعية وبراءات الاختراع",
+        "نماذج وتراخيص وقيد التأمين (مكاتب التأمين بالعمولة، مخمنو التأمين، الاستشاريون، تفرغ مدير مكتب تأمين)"
+      ],
+      "local_vault_template_keys": [
+        "tasreeh_anshita_tijariya",
+        "taahud_mudeer_jadeed",
+        "taahud_mudeer_sabiq",
+        "naql_milkiyat_alama_tijariya",
+        "mahdar_ijtima_mudeer",
+        "gharamat_mustafeed_feeli",
+        "mahdar_ijtima_jamiya_umumiya"
+      ],
+      "recommended_portal": "moci",
+      "required_attachments_ar": [
+        "صورة البطاقة المدنية للمدير أو الشركاء",
+        "السجل التجاري وعقد التأسيس الساري",
+        "الترخيص التجاري أو محضر الجمعية العمومية (حسب الإجراء)"
+      ]
+    },
+    {
+      "code": "pahw",
+      "name_ar": "المؤسسة العامة للرعاية السكنية",
+      "name_en": "Public Authority for Housing Welfare (PAHW)",
+      "official_urls": [
+        "https://www.pahw.gov.kw/CitizenService_Forms"
+      ],
+      "digital_portals": [
+        "pahw.gov.kw",
+        "Sahel"
+      ],
+      "official_forms": [
+        "فتح / إلغاء ملف رعاية سكنية",
+        "تحويل بدل إيجار",
+        "طلب تخصيص وحدة سكنية",
+        "إصدار وثيقة ملكية",
+        "طلب تبادل",
+        "مستندات توثيق القسائم والبيوت والشقق"
+      ],
+      "local_vault_template_keys": [],
+      "recommended_portal": "sahel",
+      "required_attachments_ar": [
+        "البطاقة المدنية للزوج والزوجة والأبناء",
+        "عقد الزواج وشهادات الميلاد",
+        "شهادة راتب أو شهادة استمرارية (لبدل الإيجار والتخصيص)"
+      ]
+    },
+    {
+      "code": "moh",
+      "name_ar": "وزارة الصحة",
+      "name_en": "Ministry of Health (MOH)",
+      "official_urls": [
+        "https://e.gov.kw/sites/kgoarabic/Pages/OtherTopics/Forms.aspx"
+      ],
+      "digital_portals": [
+        "moh.gov.kw",
+        "Sahel"
+      ],
+      "official_forms": [
+        "طلب لجنة طبية (نموذج رقم 1)",
+        "نموذج وكيل الوزارة (نموذج رقم 2)",
+        "ترخيص مزاولة مهنة بالقطاع الطبي (أطباء / أسنان / تمريض)",
+        "فتح مستشفى / مستوصف / مركز طبي / مختبر أهلي / رعاية منزلية (Home Care)",
+        "تراخيص الأشعة المؤينة وغير المؤينة والمصادر المشعة",
+        "بيانات شركة / مؤسسة لدى الوزارة"
+      ],
+      "local_vault_template_keys": [],
+      "recommended_portal": "sahel",
+      "required_attachments_ar": [
+        "البطاقة المدنية لمقدم الطلب",
+        "التقرير الطبي أو المؤهلات العلمية والتراخيص المهنية",
+        "اعتماد التوقيع والترخيص التجاري (للمنشآت الطبية الخاصة)"
+      ]
+    },
+    {
+      "code": "baladia",
+      "name_ar": "بلدية الكويت",
+      "name_en": "Kuwait Municipality",
+      "official_urls": [
+        "https://www.baladia.gov.kw/sites/ar/municipalityLaws/Pages/LowsPDFS.aspx?ItemTitle=%D9%86%D9%85%D8%A7%D8%B0%D8%AC+%D8%B7%D9%84%D8%A8%D8%A7%D8%AA",
+        "https://e.gov.kw/sites/kgoarabic/Pages/OtherTopics/Forms.aspx",
+        "https://www.baladia.gov.kw/sites/ar/Documents/%D9%86%D9%85%D9%88%D8%B0%D8%AC%201.pdf"
+      ],
+      "digital_portals": [
+        "baladia.gov.kw",
+        "Sahel",
+        "Sahel Business"
+      ],
+      "official_forms": [
+        "تراخيص البناء وتجديد التراخيص",
+        "تعهد المحافظة على المرافق العامة",
+        "إقرار وتعهد مقاول",
+        "نموذج سلامة",
+        "طلب إصدار شهادة صحية",
+        "تراخيص الإعلانات"
+      ],
+      "local_vault_template_keys": [
+        "baladia_form_1_ittila"
+      ],
+      "recommended_portal": "municipality",
+      "required_attachments_ar": [
+        "صورة البطاقة المدنية لمقدم الطلب أو المفوض",
+        "الرقم الآلي للعنوان ووثيقة العقار أو عقد الإيجار",
+        "الترخيص التجاري أو المخطط الهندسي (لتراخيص البناء والإعلانات)"
+      ]
+    },
+    {
+      "code": "other_authorities",
+      "name_ar": "جهات وهيئات حكومية أخرى (الزراعة، الإعلام/السياحة، الأشغال، الجهاز المركزي لتكنولوجيا المعلومات)",
+      "name_en": "Other Kuwait Government Authorities (PAAAFR, MOI/Tourism, MPW, CAIT)",
+      "official_urls": [
+        "https://e.gov.kw/sites/kgoarabic/Pages/OtherTopics/Forms.aspx"
+      ],
+      "digital_portals": [
+        "e.gov.kw",
+        "Sahel"
+      ],
+      "official_forms": [
+        "الهيئة العامة لشؤون الزراعة والثروة السمكية: أذونات استيراد وتصدير المنتجات البحرية ومعدات الصيد",
+        "وزارة الإعلام / قطاع السياحة: تراخيص المنشآت الفندقية والتراخيص الإعلامية",
+        "وزارة الأشغال العامة: مختبرات الطرق وتسجيل بيانات مورد",
+        "الجهاز المركزي لتكنولوجيا المعلومات (CAIT): الترشيح للبرامج التدريبية"
+      ],
+      "local_vault_template_keys": [],
+      "recommended_portal": "sahel",
+      "required_attachments_ar": [
+        "البطاقة المدنية لمقدم الطلب",
+        "الترخيص التجاري واعتماد التوقيع (لمعاملات الشركات والموردين)"
+      ]
+    }
+  ]
+}

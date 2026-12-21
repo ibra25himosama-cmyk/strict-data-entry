@@ -1,0 +1,44 @@
+{
+  "fields": {
+    "employee_id": {
+      "aliases": [
+        "رقم الموظف",
+        "Employee ID"
+      ],
+      "identifier": true,
+      "required": true
+    },
+    "name": {
+      "aliases": [
+        "الاسم",
+        "Name"
+      ],
+      "required": true
+    },
+    "department": {
+      "aliases": [
+        "القسم",
+        "Department"
+      ]
+    },
+    "salary": {
+      "aliases": [
+        "الراتب",
+        "Salary"
+      ],
+      "digits": true,
+      "decimal": true,
+      "nonnegative": true
+    },
+    "currency": {
+      "aliases": [
+        "العملة",
+        "Currency"
+      ]
+    }
+  },
+  "unique_key": [
+    "employee_id"
+  ],
+  "date_order": []
+}

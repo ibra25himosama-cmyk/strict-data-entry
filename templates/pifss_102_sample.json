@@ -1,0 +1,16 @@
+{
+  "schema": "smartforms/pifss-102-sample/v1",
+  "employer_name": "شركة الخليج للتجارة العامة والمقاولات ذ.م.م",
+  "registration_no": "12345",
+  "entity_civil_id": "202010100123",
+  "branch_1_no": "1",
+  "branch_1_name": "فرع حولي الرئيسي",
+  "branch_1_license": "44556",
+  "branch_1_civil_id": "202010100124",
+  "branch_1_address": "حولي - قطعة 4 - شارع ابن خلدون",
+  "responsible_name": "أحمد محمد علي العتيبي",
+  "responsible_title": "المدير العام",
+  "doc_day": "18",
+  "doc_month": "12",
+  "doc_year": "2026"
+}

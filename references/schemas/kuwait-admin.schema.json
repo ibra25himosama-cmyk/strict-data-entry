@@ -1,0 +1,102 @@
+{
+  "fields": {
+    "civil_id": {
+      "aliases": [
+        "الرقم المدني",
+        "رقم مدني",
+        "Civil ID"
+      ],
+      "required": true,
+      "trim": true,
+      "digits": true,
+      "identifier": true,
+      "pattern": "[0-9]{12}",
+      "kuwait_civil_id": true
+    },
+    "name_ar": {
+      "aliases": [
+        "الاسم",
+        "الاسم بالعربية",
+        "Arabic Name"
+      ],
+      "required": true
+    },
+    "name_en": {
+      "aliases": [
+        "الاسم بالإنجليزية",
+        "English Name"
+      ]
+    },
+    "passport_number": {
+      "aliases": [
+        "رقم الجواز",
+        "Passport No"
+      ],
+      "identifier": true
+    },
+    "nationality": {
+      "aliases": [
+        "الجنسية"
+      ]
+    },
+    "birth_date": {
+      "aliases": [
+        "تاريخ الميلاد"
+      ],
+      "digits": true,
+      "date_format": "%Y-%m-%d"
+    },
+    "issue_date": {
+      "aliases": [
+        "تاريخ الإصدار"
+      ],
+      "digits": true,
+      "date_format": "%Y-%m-%d"
+    },
+    "expiry_date": {
+      "aliases": [
+        "تاريخ الانتهاء"
+      ],
+      "digits": true,
+      "date_format": "%Y-%m-%d",
+      "expiry": true
+    },
+    "residency_type": {
+      "aliases": [
+        "نوع الإقامة"
+      ]
+    },
+    "employer": {
+      "aliases": [
+        "الشركة",
+        "جهة العمل"
+      ]
+    },
+    "transaction_number": {
+      "aliases": [
+        "رقم المعاملة"
+      ],
+      "identifier": true
+    },
+    "phone": {
+      "aliases": [
+        "الهاتف",
+        "رقم الهاتف"
+      ],
+      "identifier": true
+    }
+  },
+  "unique_key": [
+    "civil_id"
+  ],
+  "date_order": [
+    [
+      "birth_date",
+      "issue_date"
+    ],
+    [
+      "issue_date",
+      "expiry_date"
+    ]
+  ]
+}

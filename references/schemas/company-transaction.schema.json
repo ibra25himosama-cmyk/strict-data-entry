@@ -1,0 +1,95 @@
+{
+  "fields": {
+    "transaction_number": {
+      "required": true,
+      "identifier": true,
+      "trim": true,
+      "digits": true,
+      "aliases": [
+        "رقم المعاملة",
+        "Application reference",
+        "Transaction no"
+      ]
+    },
+    "company_name": {
+      "required": true,
+      "aliases": [
+        "اسم الشركة",
+        "Company name"
+      ]
+    },
+    "company_file_number": {
+      "identifier": true,
+      "digits": true,
+      "trim": true,
+      "aliases": [
+        "رقم ملف الشركة",
+        "Company file number"
+      ]
+    },
+    "civil_id": {
+      "identifier": true,
+      "digits": true,
+      "trim": true,
+      "pattern": "[0-9]{12}",
+      "aliases": [
+        "الرقم المدني",
+        "Civil ID"
+      ],
+      "kuwait_civil_id": true
+    },
+    "employee_name": {
+      "aliases": [
+        "اسم الموظف",
+        "Employee name"
+      ]
+    },
+    "passport_number": {
+      "identifier": true,
+      "trim": true,
+      "aliases": [
+        "رقم الجواز",
+        "Passport no"
+      ]
+    },
+    "service": {
+      "required": true,
+      "aliases": [
+        "نوع المعاملة",
+        "Service"
+      ]
+    },
+    "application_date": {
+      "digits": true,
+      "date_format": "%Y-%m-%d",
+      "aliases": [
+        "تاريخ الطلب",
+        "Application date"
+      ]
+    },
+    "expiry_date": {
+      "digits": true,
+      "date_format": "%Y-%m-%d",
+      "expiry": true,
+      "aliases": [
+        "تاريخ الانتهاء",
+        "Expiry date"
+      ]
+    },
+    "status": {
+      "aliases": [
+        "حالة المعاملة",
+        "Status"
+      ]
+    }
+  },
+  "unique_key": [
+    "transaction_number"
+  ],
+  "date_order": [
+    [
+      "application_date",
+      "expiry_date"
+    ]
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "smartforms/moj-grievance-sample/v1",
+  "request_no": "2026/412",
+  "grievance_date": "18/12/2026",
+  "decision_date": "10/12/2026",
+  "authority_name": "إدارة التسجيل العقاري - وزارة العدل",
+  "applicant_name": "أحمد محمد علي العتيبي",
+  "civil_id": "285010100138",
+  "phone": "99887766",
+  "email": "ahmed@example.com",
+  "subject": "التظلم من قرار عدم استكمال طلب استخراج شهادة بيانات عقارية.",
+  "reasons": "توافر كافة المستندات الرسمية المؤيدة للملكية والصفة القانونية.",
+  "supporting_docs": "صورة البطاقة المدنية، وثيقة الملكية، إيصال الطلب السابق.",
+  "signer_name": "أحمد محمد علي العتيبي",
+  "receipt_authority": "إدارة التسجيل العقاري",
+  "receipt_subject": "تظلم شهادة بيانات عقارية",
+  "receipt_date": "18/12/2026"
+}

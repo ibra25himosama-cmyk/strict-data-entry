@@ -1,0 +1,63 @@
+{
+  "fields": {
+    "passport_number": {
+      "aliases": [
+        "رقم الجواز",
+        "Passport No"
+      ],
+      "identifier": true,
+      "required": true
+    },
+    "name": {
+      "aliases": [
+        "الاسم",
+        "Full Name"
+      ],
+      "required": true
+    },
+    "nationality": {
+      "aliases": [
+        "الجنسية",
+        "Nationality"
+      ]
+    },
+    "birth_date": {
+      "aliases": [
+        "تاريخ الميلاد",
+        "Date of Birth"
+      ],
+      "digits": true,
+      "date_format": "%Y-%m-%d"
+    },
+    "issue_date": {
+      "aliases": [
+        "تاريخ الإصدار",
+        "Issue Date"
+      ],
+      "digits": true,
+      "date_format": "%Y-%m-%d"
+    },
+    "expiry_date": {
+      "aliases": [
+        "تاريخ الانتهاء",
+        "Expiry Date"
+      ],
+      "digits": true,
+      "date_format": "%Y-%m-%d",
+      "expiry": true
+    }
+  },
+  "unique_key": [
+    "passport_number"
+  ],
+  "date_order": [
+    [
+      "birth_date",
+      "issue_date"
+    ],
+    [
+      "issue_date",
+      "expiry_date"
+    ]
+  ]
+}

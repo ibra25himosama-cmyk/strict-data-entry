@@ -149,6 +149,64 @@ class TestStrictDataEntrySuite(unittest.TestCase):
             self.assertTrue(entry["verification"]["exact_match"])
             self.assertEqual(len(entry["source"]["sha256"]), 64)
 
+    def test_universal_pdf_filler_and_smartforms_commands(self) -> None:
+        from pypdf import PdfWriter
+        from pypdf.generic import (
+            ArrayObject,
+            DictionaryObject,
+            NameObject,
+            NumberObject,
+            TextStringObject,
+        )
+
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d)
+            tpl_pdf = p / "form.pdf"
+            out_pdf = p / "filled.pdf"
+            data_json = p / "data.json"
+
+            # Build a minimal fillable AcroForm PDF with one text field
+            writer = PdfWriter()
+            page = writer.add_blank_page(width=400, height=400)
+            field = DictionaryObject({
+                NameObject("/FT"): NameObject("/Tx"),
+                NameObject("/T"): TextStringObject("full_name"),
+                NameObject("/V"): TextStringObject(""),
+                NameObject("/Type"): NameObject("/Annot"),
+                NameObject("/Subtype"): NameObject("/Widget"),
+                NameObject("/Rect"): ArrayObject([NumberObject(50), NumberObject(300), NumberObject(250), NumberObject(330)]),
+                NameObject("/P"): page.indirect_reference,
+            })
+            field_ref = writer._add_object(field)
+            page[NameObject("/Annots")] = ArrayObject([field_ref])
+            writer._root_object[NameObject("/AcroForm")] = DictionaryObject({
+                NameObject("/Fields"): ArrayObject([field_ref]),
+            })
+            with tpl_pdf.open("wb") as f:
+                writer.write(f)
+
+            r_ins = run_cli("fill-pdf", "inspect", str(tpl_pdf), "--json-report")
+            self.assertEqual(r_ins.returncode, 0)
+            ins_data = json.loads(r_ins.stdout)
+            self.assertTrue(ins_data["is_fillable"])
+            self.assertEqual(ins_data["field_count"], 1)
+
+            data_json.write_text(json.dumps({"full_name": "Ahmad Alali"}), encoding="utf-8")
+            r_fill = run_cli("fill-pdf", "fill", str(tpl_pdf), str(data_json), str(out_pdf), "--strict", "--json-report")
+            self.assertEqual(r_fill.returncode, 0)
+            fill_res = json.loads(r_fill.stdout)
+            self.assertTrue(fill_res["ok"])
+            self.assertEqual(fill_res["filled_count"], 1)
+
+        # Verify merged smartforms gateway & preflight work cleanly
+        sample_payload = SCRIPTS.parent / "templates" / "fill_payload_sample.json"
+        r_pre = run_cli("preflight", "--file", str(sample_payload))
+        self.assertEqual(r_pre.returncode, 0)
+
+        r_gw = run_cli("gateway", "official-forms", "--local-only")
+        self.assertEqual(r_gw.returncode, 0)
+        self.assertIn("pifss_form_102", r_gw.stdout)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

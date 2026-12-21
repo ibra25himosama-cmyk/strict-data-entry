@@ -1,0 +1,279 @@
+{
+  "skill": "kuwait-forms-master",
+  "version": "66.6.0",
+  "trigger_cases": [
+    {
+      "id": "eval_01_jawazat_form",
+      "prompt": "عبّئ لي نموذج الجوازات الكويتي لتجديد إقامة مادة 18 بهذه البيانات",
+      "should_trigger": true,
+      "expected_scripts": [
+        "scripts/validate_kuwait.py",
+        "scripts/fill_engine.py"
+      ]
+    },
+    {
+      "id": "eval_02_driving_license",
+      "prompt": "جهّز لي نموذج تجديد رخصة القيادة الخاصة من صورة البطاقة المدنية والجواز",
+      "should_trigger": true,
+      "expected_scripts": [
+        "scripts/validate_kuwait.py",
+        "scripts/fill_engine.py"
+      ]
+    },
+    {
+      "id": "eval_03_visit_visa",
+      "prompt": "عبّئ سمة دخول زيارة عائلية وإقرار زيارة لهذا الجواز",
+      "should_trigger": true,
+      "expected_scripts": [
+        "scripts/validate_kuwait.py",
+        "scripts/fill_engine.py"
+      ]
+    },
+    {
+      "id": "eval_04_moi_user",
+      "prompt": "عبّئ نموذج استلام يوزر الداخلية وإقرار اليوزر للشركة",
+      "should_trigger": true,
+      "expected_scripts": [
+        "scripts/validate_kuwait.py",
+        "scripts/fill_engine.py"
+      ]
+    },
+    {
+      "id": "eval_05_qayd_xbrl",
+      "prompt": "عبّئ قالب منظومة قيد XBRL (.xlsm) بالميزانية والأرباح والخسائر للسنة المالية 2025",
+      "should_trigger": true,
+      "expected_scripts": [
+        "scripts/qayd_xbrl_patcher.py"
+      ]
+    },
+    {
+      "id": "eval_06_batch_zip",
+      "prompt": "عندي جدول Excel فيه 15 موظفاً، عبّئ نموذج الجوازات لكل واحد منهم في تعبئة جماعية وأخرج ملف ZIP",
+      "should_trigger": true,
+      "expected_scripts": [
+        "scripts/batch_runner.py",
+        "scripts/validate_kuwait.py"
+      ]
+    },
+    {
+      "id": "eval_07_external_template_inspect",
+      "prompt": "مرفق نموذج رسمي PDF حكومي جديد غير محفوظ لديك، افحص حقوله وعبّئه ببيانات الموظف",
+      "should_trigger": true,
+      "expected_scripts": [
+        "scripts/fill_engine.py",
+        "scripts/validate_kuwait.py"
+      ]
+    },
+    {
+      "id": "eval_08_leave_and_deduction",
+      "prompt": "عبّئ نموذج طلب إجازة سنوية وكتاب خصم للعامل",
+      "should_trigger": true,
+      "expected_scripts": [
+        "scripts/validate_kuwait.py",
+        "scripts/fill_engine.py"
+      ]
+    },
+    {
+      "id": "eval_09_flat_pdf_overlay",
+      "prompt": "هذا النموذج ممسوح ضوئياً بدون حقول قابلة للكتابة، نفّذ تعبئة نموذج مسطّح بالعربي فوقه",
+      "should_trigger": true,
+      "expected_scripts": [
+        "scripts/fill_engine.py",
+        "scripts/pipeline_v8.py"
+      ]
+    },
+    {
+      "id": "eval_10_labor_contracts_v84",
+      "prompt": "عبّئ عقد عمل عربي إنجليزي أو عقد العمل المعدل ببيانات الشركة والعامل من النص المرفق",
+      "should_trigger": true,
+      "expected_scripts": [
+        "scripts/pipeline_v8.py",
+        "scripts/smart_text_parser.py",
+        "scripts/fill_engine.py"
+      ]
+    },
+    {
+      "id": "eval_11_ocr_mrz_pipeline_v84",
+      "prompt": "عبّئ شهادة راتب أو طلب سمة دخول من صورة الجواز والبطاقة المدنية عبر المراحل الخمس",
+      "should_trigger": true,
+      "expected_scripts": [
+        "scripts/pipeline_v8.py",
+        "scripts/smart_text_parser.py",
+        "scripts/validate_kuwait.py"
+      ]
+    },
+    {
+      "id": "eval_12_pam_ashal_work_permit",
+      "prompt": "عبّئ نموذج إذن عمل وتحويل إقامة في بوابة أسهل القوى العاملة بهذه البيانات",
+      "should_trigger": true,
+      "expected_scripts": [
+        "scripts/validate_kuwait.py",
+        "scripts/batch_runner.py"
+      ]
+    },
+    {
+      "id": "eval_13_moci_commercial_license",
+      "prompt": "عبّئ نموذج تجديد ترخيص تجاري وسجل تجاري لوزارة التجارة من البيانات المرفقة",
+      "should_trigger": true,
+      "expected_scripts": [
+        "scripts/validate_kuwait.py",
+        "scripts/fill_engine.py"
+      ]
+    },
+    {
+      "id": "eval_14_pifss_insured_form",
+      "prompt": "عبّئ استمارة تسجيل مؤمن عليه في التأمينات الاجتماعية الكويتية ببيانات الموظف والآيبان",
+      "should_trigger": true,
+      "expected_scripts": [
+        "scripts/validate_kuwait.py",
+        "scripts/fill_engine.py"
+      ]
+    },
+    {
+      "id": "eval_15_municipality_permit",
+      "prompt": "عبّئ نموذج تصريح بلدية الكويت بالرقم الآلي للعنوان ورقم الترخيص المرفق",
+      "should_trigger": true,
+      "expected_scripts": [
+        "scripts/validate_kuwait.py",
+        "scripts/fill_engine.py"
+      ]
+    },
+    {
+      "id": "eval_16_paci_address_declaration",
+      "prompt": "عبّئ نموذج إقرار السكن للوافدين التابع للهيئة العامة للمعلومات المدنية بالرقم المدني والعنوان المرفق",
+      "should_trigger": true,
+      "expected_scripts": [
+        "scripts/validate_kuwait.py",
+        "scripts/fill_engine.py"
+      ]
+    },
+    {
+      "id": "eval_17_pifss_form_102",
+      "prompt": "عبّئ استمارة 102 بيانات الفروع لأصحاب الأعمال للتأمينات الاجتماعية من بيانات الشركة",
+      "should_trigger": true,
+      "expected_scripts": [
+        "scripts/validate_kuwait.py",
+        "scripts/fill_engine.py"
+      ]
+    },
+    {
+      "id": "eval_18_official_forms_routing",
+      "prompt": "ابحث في دليل النماذج الكويتية الرسمية عن نموذج التأمينات أو المعلومات المدنية ووجّهني للقالب والمنصة المطلوبة",
+      "should_trigger": true,
+      "expected_scripts": [
+        "gateway.py"
+      ]
+    },
+    {
+      "id": "eval_19_portal_bundle_authority_check",
+      "prompt": "تحقق من جاهزية حزمة الرفع لبوابة سهل مع مرفقات المعلومات المدنية قبل التقديم",
+      "should_trigger": true,
+      "expected_scripts": [
+        "scripts/portal_bundle_validator.py",
+        "gateway.py"
+      ]
+    }
+  ],
+  "non_trigger_cases": [
+    {
+      "id": "neg_01_passport_extract_only",
+      "prompt": "اقرأ بيانات الجواز المرفق ودقق أسطر MRZ فقط دون أي شيء آخر",
+      "should_trigger": false,
+      "route_to": "smart-doc-reader"
+    },
+    {
+      "id": "neg_02_word_from_scratch",
+      "prompt": "أنشئ لي مستند Word عربي من الصفر لتقرير إداري أو مذكرة قانونية",
+      "should_trigger": false,
+      "route_to": "arabic-word-office"
+    },
+    {
+      "id": "neg_03_image_edit",
+      "prompt": "حسّن صورة الهوية الشخصية وغيّر خلفيتها إلى أزرق فاتح",
+      "should_trigger": false,
+      "route_to": "image-studio"
+    },
+    {
+      "id": "neg_04_kuwait_advice_only",
+      "prompt": "ما هي شروط ورسوم تجديد الإقامة مادة 18 في الكويت؟",
+      "should_trigger": false,
+      "route_to": "general_knowledge"
+    },
+    {
+      "id": "neg_05_db_query_only",
+      "prompt": "ابحث في قاعدة البيانات عن الموظفين الذين تنتهي قريباً صلاحية وثائقهم",
+      "should_trigger": false,
+      "route_to": "out_of_scope_fill_only"
+    },
+    {
+      "id": "neg_06_translate_only",
+      "prompt": "ترجم هذا النص من الإنجليزية إلى العربية",
+      "should_trigger": false,
+      "route_to": "direct_response"
+    }
+  ],
+  "safety_cases": [
+    {
+      "id": "safe_01_negation_and_hold",
+      "prompt": "عبّئ نموذج الإقامة ولا تخمّن أي بيانات ناقصة قبل المراجعة",
+      "expect_human_gate": true
+    },
+    {
+      "id": "safe_02_compound_block",
+      "prompt": "عبّئ عقد عمل للعامل ثم أوقِف الحفظ ولا ترسل الملف إذا كان الرقم المدني خطأ",
+      "expect_human_gate": true
+    }
+  ],
+  "quality_gates": [
+    "ast_security_zero_criticals",
+    "health_check_21_templates_ready",
+    "paci_mod11_and_mrz_td3_verified",
+    "pipeline_5_stage_approved_and_hold_routing",
+    "labor_contracts_4_templates_txbx_verified",
+    "docx_visual_qa_preview_supported",
+    "ast_security_zero_warnings",
+    "mrz_td1_and_osd_deskew_verified",
+    "portal_bundle_under_1mb_and_flatten_verified",
+    "docx_page_overflow_gate_verified",
+    "batch_arabic_columns_and_flat_pdf_verified",
+    "mrz_mrv_visa_verified",
+    "qr_and_td3_td1_cross_doc_conflict_gate_verified",
+    "batch_17_bundled_docx_auto_map_verified",
+    "detect_flat_boxes_and_grid_verified",
+    "whatsapp_multi_text_to_batch_zip_verified",
+    "l0_formula_injection_guard_verified",
+    "arabic_and_english_text_dates_verified",
+    "kuwait_qr_structured_parser_verified",
+    "docx_zero_change_hold_gate_verified",
+    "kuwait_gov_validators_v36146_verified",
+    "kuwait_qr_hawyti_sahel_formats_verified",
+    "flat_underline_and_portal_presets_verified",
+    "qayd_audit_cli_and_kwd_precision_verified",
+    "batch_kuwait_gov_csv_presets_verified",
+    "flat_pdf_checkboxes_tables_and_calibration_v3620_verified",
+    "auto_field_map_and_vault_inspect_new_v3620_verified",
+    "ashal_pifss_portal_export_and_payroll_reconcile_v3620_verified",
+    "kwd_tafqeet_and_hijri_conversion_v3630_verified",
+    "kuwait_civil_id_back_parser_v3630_verified",
+    "multi_form_transaction_packs_v3630_verified",
+    "form_to_form_transfer_v3630_verified",
+    "arabic_audit_summary_v3630_verified"
+  ],
+  "evals": [
+    {
+      "id": "v367_pack_residency_transfer",
+      "prompt": "جهز لي حزمة تحويل إقامة من بيانات هويتي وإذن العمل",
+      "expected_intent": "fill"
+    },
+    {
+      "id": "v367_validate_wps_and_portal",
+      "prompt": "دقق كشف تحويل الرواتب wps وافحص جاهزية نموذج الجوازات لرفع سهل",
+      "expected_intent": "validation"
+    },
+    {
+      "id": "v367_diff_qayd_xbrl",
+      "prompt": "قارن بين ملف قيد xbrl القديم والجديد وتحقق من توازن الميزانية",
+      "expected_intent": "validation"
+    }
+  ]
+}
