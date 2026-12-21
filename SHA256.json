@@ -1,8 +1,9 @@
 {
   ".github/workflows/ci.yml": "ee9ea4a4d2c547649e20b7077dd48b5f1dfca0af9003f115fa9b38436f7c5079",
+  "CHANGELOG.md": "9a6273bca9dba31be708dee3acc230c3a9c23b7e96010db6e31fec24f1bfc90f",
   "INTEGRATION.md": "5d420edecc00a56c08a1851faefec81e82e2fb052934f59d6f97d4f1f7316b6c",
   "README.md": "e3523cce652a8de43dd8051c82b8e12e268635948c3bf6f3da0709ecbd69e6c7",
-  "SKILL.md": "1a213699cf1d5191155e49b4f246a676e3381fc492f3f3ff915858ebd35198ce",
+  "SKILL.md": "045717ba55a532291836df24f7ffd1b2810f08112afe0a900055f4ecd32b2360",
   "advanced.py": "58f834f41106ca49deccb0885f041b1a07cdcfe4d42b3992ec984c8213930803",
   "arabic_forms_v23.py": "228403edd55c1e371b48f6ddabdef9c4192ad8db8d65c80feebb182107cf0f1d",
   "arabic_text_integrity.py": "a8e6f07e2832b2ee79d7db4fb4dbf02784838b7ea0d4bc0b80db26482850d287",

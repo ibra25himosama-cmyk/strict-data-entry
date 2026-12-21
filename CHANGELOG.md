@@ -1,0 +1,27 @@
+# سجل الإصدارات (CHANGELOG)
+
+## v3.2.0 — 2026-12-21
+- إضافة مدقق نتائج التعبئة الجماعية `scripts/verify_batch.py` (`verify-batch`) لفحص بصمات `SHA-256` ومطابقة القيم الحرفية داخل كل ملف مولّد (`.docx`, `.xlsx`, `AcroForm PDF`).
+- إضافة مثبّت Windows PowerShell بسطر واحد `install.ps1`.
+- إضافة ملف `CHANGELOG.md` لتوثيق جميع الإصدارات.
+
+## v3.1.0 — 2026-12-21
+- إضافة أداة التعبئة الجماعية `scripts/batch_fill.py` (`batch-fill`) لتوليد ملف مستقل لكل سجل بأسماء عربية نظيفة مع سجل `audit manifest.json` وخيار `--zip`.
+- إضافة مثبّت Linux/macOS بسطر واحد `install.sh`.
+- إضافة أداة تنظيف الأسماء العربية `scripts/rename_arabic.py` (`rename`) ولوحة البحث التفاعلية `dashboard.html`.
+- تحديث `README.md` بشارة GitHub Actions CI وتوسيع الاختبارات إلى `12` اختباراً.
+
+## v3.0.0 — 2026-12-21
+- دمج كامل مهارات `ocr-universal-core` و`humanizer` و`arabic-filenames` داخل `strict-data-entry` (`42` ملفاً بدون أي تعارض).
+- إضافة أوامر: `ocr`، `ocr-preflight`، `mrz-scan`، `prep-manuscript`، `analyze`، `profile`، `clean`، `quality-report`، `ocr-to-analysis`، و`humanize-lint`.
+
+## v2.0.0 — 2026-12-21
+- دمج كامل مهارة `smartforms` (`84` ملفاً: `27` قالباً كويتياً رسمياً، `10` جهات حكومية، بوابة `gateway.py` بـ 47 أداة، `fill_engine.py`، `pipeline_v8.py`، `validate_kuwait.py`).
+- إضافة تعبئة **أي** ملف PDF قابل للتعبئة (`scripts/smart_fill_pdf.py`) وأي PDF مسطّح (`scripts/flat_pdf_overlay.py` بدعم تشكيل العربية و`RTL`).
+- تفعيل `pymupdf` والوصول إلى `doctor: healthy=true`، وإضافة GitHub Actions CI (`.github/workflows/ci.yml`).
+
+## v1.0.0 — 2026-12-21
+- الإطلاق الأول لمهارة `strict-data-entry`: قواعد الدقة الحرفية ومنع التخمين والتجاوز.
+- استخراج البيانات من جميع المستندات (`extract_office_pdf.py`) مع معالجة الصور عبر `Pillow` و`Tesseract ara+eng`.
+- قراءة والتحقق من جوازات السفر ICAO Doc 9303 (`parse_passport_mrz.py` + `batch_passports_to_excel.py`).
+- التحقق الحرفي (`verify_data_entry.py`)، قواعد Schema (`validate_schema.py`)، فاحصو البطاقة المدنية الكويتية و`IBAN` والهواتف الخليجية (`validate_ids.py`)، ملء قوالب Word/Excel (`fill_template.py`)، سجل `SHA-256` (`audit_log.py`)، والواجهة الموحّدة (`strict_entry.py`).
