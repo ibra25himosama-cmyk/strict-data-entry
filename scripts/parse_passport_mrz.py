@@ -381,6 +381,7 @@ def main() -> int:
     parser.add_argument("--text", default=None, help="Raw MRZ text (2 or 3 lines).")
     parser.add_argument("--ocr-lang", default="eng", help="OCR language for image passports (default: eng for MRZ).")
     parser.add_argument("--current-year", type=int, default=None, help="Reference year for 2-digit YY pivot.")
+    parser.add_argument("--arabize-name", action="store_true", help="Attach advisory Arabic transliteration (review required).")
     parser.add_argument("--json-report", action="store_true", help="Output structured JSON report.")
     args = parser.parse_args()
 
@@ -419,6 +420,15 @@ def main() -> int:
     if args.text is not None:
         result = parse_mrz_text(raw_text, current_year=args.current_year, source_warnings=warnings)
 
+    if args.arabize_name and result.get("fields"):
+        from transliterate_ar import transliterate_name  # noqa: E402
+
+        full_latin = f"{result['fields'].get('given_names', '')} {result['fields'].get('surname', '')}".strip()
+        tr = transliterate_name(full_latin)
+        result["arabic_name_suggested"] = tr["arabic_suggested"]
+        result["arabic_name_review_required"] = True
+        result["warnings"].append(tr["warning"])
+
     if args.json_report:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
@@ -434,6 +444,8 @@ def main() -> int:
             for k, v in result["fields"].items():
                 if not k.endswith("_raw"):
                     print(f"  {k}: {v}")
+        if result.get("arabic_name_suggested"):
+            print(f"Suggested Arabic name (REVIEW REQUIRED): {result['arabic_name_suggested']}")
         if result["warnings"]:
             print("Warnings:")
             for w in result["warnings"]:

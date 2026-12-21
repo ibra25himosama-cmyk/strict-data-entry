@@ -9,7 +9,7 @@
   "arabic_text_integrity.py": "a8e6f07e2832b2ee79d7db4fb4dbf02784838b7ea0d4bc0b80db26482850d287",
   "assets/clean_config.example.json": "8f5d34d34be7e0e713f1469579c1251a10dc029c8af468834d2a2190b676af21",
   "batch_extract.py": "c9a4593a5c1d394606ac215b10603f5811b60626381b45d92074c491e67b0e0f",
-  "dashboard.html": "912cbf35c200b70a5356ff7edcee7bbad7a6d5273b56a8387e3c4e502393c998",
+  "dashboard.html": "e8368c2aeb71817755db00f65a9f5db1d4a65828311ac8be331a7ecb4b22aa8b",
   "deep_ocr.py": "7624f33348ac659c232ee678bc36c91e117fcc857b10f64b2730128ce4a1b054",
   "document_classifier.py": "22178aef74ad2d13fa040d09a67635128b50e0774a3375e6a5a13ccabb48a1d6",
   "document_intelligence.py": "1ec7075aab49713c537905aa1906021ddd1b06968add588ac7e2e6bdb9e214fe",
@@ -109,7 +109,7 @@
   "scripts/kuwait_tafqeet.py": "adccafbf85cfa1dcd43c26f86c7e53a52d2175c55e05e60a9e64a9342ad31ed3",
   "scripts/mrz_payload_preflight.py": "d184b6e87840ece668b41658b1a70ce1d4b3c0e8674203928d302012910668c3",
   "scripts/ocr_to_analysis.py": "1138e03f94a0535f930ec7e900925749b23f915c262c1954d98338ece299143d",
-  "scripts/parse_passport_mrz.py": "55f600afc984ffc418a3c9c37d73b34517b1b2ad7dd4ae80e893b737e2a02574",
+  "scripts/parse_passport_mrz.py": "b73cdbe25d1eaa1bcd9331788d476594f499cd6168a2b01ac12bcdd315b73136",
   "scripts/payload_preflight.py": "ca42a94bb31119661086196ee45601d90a2a03616061eb36e4583140ae8a527b",
   "scripts/pipeline_v8.py": "f3597b0362947df917061ee12bcfc315232b69b428e85facaac4e4099e6606f4",
   "scripts/portal_bundle_validator.py": "43ce86295c3106dc652a44ddf8c85851fb7bd83d866d6e6d4e818796b7beb4c7",
@@ -126,8 +126,9 @@
   "scripts/self_test.py": "2f3e0c0cecbb8fbbfb7a0f9743d9949b8bc64efe13a26ce6adea43c4e45f217a",
   "scripts/smart_fill_pdf.py": "75d48d076307617cb2d0987e1ff56691c8689f5191d26a59ff14d751110516e0",
   "scripts/smart_text_parser.py": "492a83647b93a9409bd285cd75118aaf4f14d5c168f6d244ac3f75a3d1b1325c",
-  "scripts/strict_entry.py": "3681d0ab9980167f9ca0e5eecd8b8df821a9f8a59689f62765fb0b45143c28ac",
+  "scripts/strict_entry.py": "17ca9fc5aece0625349eb3bc9f53cdccdeb87b8b524e42f425c83de9cfa65ca1",
   "scripts/template_vault.py": "e76b7ad4358be1174a138366df4cd53b7df5c2847d2fa04c44e90cd199ebc546",
+  "scripts/transliterate_ar.py": "b802b98fe241386518550908d82922ce0dcc06ec08fe36bc98ff4877ef770079",
   "scripts/unified_data_forms.py": "4cfee2e5ffa624f3884425471c232162f7910534ebcc296b7adcc5442c59e917",
   "scripts/validate.py": "55c7069d5938d3a45ba0c8b74e1b17009b7f8561bf1f7de12920a4bc221f7f12",
   "scripts/validate_ids.py": "a0c51f450a3c28bdf9f98547faa35a0d19994580e660d68d3b25a4960c5f4718",
@@ -148,5 +149,5 @@
   "test_smartforms_suite.py": "8e45ae2309045872b097767c942ee3f1d71b257e757847aa81fba16e1478b743",
   "tests/humanizer_self_test.py": "ad76a4140626dacbd222ffe52defa00be7d43350642b8ea216ab8880b891cdb2",
   "tests/ocr_self_test.py": "c5499ee6c75fbd716f2d5eff6cd7e64c25cafaefa836814b6cc798b704114491",
-  "tests/test_suite.py": "7bd88136e521afee735630064848b310e93f0ae140d0a8952b8bca2da4a07a96"
+  "tests/test_suite.py": "651567644a800d8e90019ffe5e8497d1915a93af0701bb44dd574ef4be880d36"
 }

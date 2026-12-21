@@ -321,6 +321,17 @@ class TestStrictDataEntrySuite(unittest.TestCase):
             self.assertIn("FILE_SHA256_MISMATCH", rv_bad.stdout)
             self.assertIn("VALUE_NOT_FOUND", rv_bad.stdout)
 
+    def test_arabize_name(self) -> None:
+        r = run_cli("arabize-name", "MOHAMMED AHMED ALMUTAIRI", "--json-report")
+        self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
+        res = json.loads(r.stdout)
+        self.assertTrue(res["review_required"])
+        self.assertEqual(res["arabic_suggested"], "محمد أحمد المطيري")
+
+        r2 = run_cli("arabize-name", "FATIMA AL ALI", "--json-report")
+        self.assertEqual(r2.returncode, 0)
+        self.assertEqual(json.loads(r2.stdout)["arabic_suggested"], "فاطمة العلي")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

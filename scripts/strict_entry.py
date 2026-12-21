@@ -81,6 +81,7 @@ COMMANDS: dict[str, tuple[Path, list[str]]] = {
     "rename": (SCRIPTS_DIR / "rename_arabic.py", []),
     "batch-fill": (SCRIPTS_DIR / "batch_fill.py", []),
     "verify-batch": (SCRIPTS_DIR / "verify_batch.py", []),
+    "arabize-name": (SCRIPTS_DIR / "transliterate_ar.py", []),
 }
 
 
