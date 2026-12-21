@@ -51,6 +51,7 @@ COMMANDS: dict[str, tuple[Path, list[str]]] = {
     "passports-batch": (SCRIPTS_DIR / "batch_passports_to_excel.py", []),
     "fill": (SCRIPTS_DIR / "fill_template.py", []),
     "fill-pdf": (SCRIPTS_DIR / "smart_fill_pdf.py", []),
+    "fill-flat-pdf": (SCRIPTS_DIR / "flat_pdf_overlay.py", []),
     "audit": (SCRIPTS_DIR / "audit_log.py", []),
     # Kuwait official forms & SmartForms suite
     "gateway": (ROOT_DIR / "gateway.py", []),

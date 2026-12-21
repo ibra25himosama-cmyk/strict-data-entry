@@ -207,6 +207,37 @@ class TestStrictDataEntrySuite(unittest.TestCase):
         self.assertEqual(r_gw.returncode, 0)
         self.assertIn("pifss_form_102", r_gw.stdout)
 
+    def test_flat_pdf_overlay(self) -> None:
+        from pypdf import PdfReader, PdfWriter
+
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d)
+            src_pdf = p / "blank.pdf"
+            spec_json = p / "overlays.json"
+            out_pdf = p / "overlaid.pdf"
+
+            writer = PdfWriter()
+            writer.add_blank_page(width=595, height=842)
+            with src_pdf.open("wb") as f:
+                writer.write(f)
+
+            spec = {
+                "overlays": [
+                    {"page": 1, "x": 80, "y": 750, "text": "ID: 00412", "font_size": 12, "align": "left"},
+                    {"page": 1, "x": 500, "y": 720, "text": "أحمد العلي", "font_size": 12, "align": "right"},
+                ]
+            }
+            spec_json.write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
+
+            r = run_cli("fill-flat-pdf", str(src_pdf), str(spec_json), str(out_pdf), "--json-report")
+            self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
+            res = json.loads(r.stdout)
+            self.assertTrue(res["ok"])
+            self.assertEqual(res["applied_count"], 2)
+            self.assertEqual(len(PdfReader(str(out_pdf)).pages), 1)
+            extracted = PdfReader(str(out_pdf)).pages[0].extract_text() or ""
+            self.assertIn("00412", extracted)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

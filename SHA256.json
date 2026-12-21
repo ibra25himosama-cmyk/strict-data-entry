@@ -1,6 +1,7 @@
 {
+  ".github/workflows/ci.yml": "3702e68296711916c620754eaa87f076a7caa388a6169e43d58535299867ca3c",
   "README.md": "677952427b81439e9572d48b064c6009741642ddb4aa0aad702cf74e5f5d1490",
-  "SKILL.md": "a755d7787a9d21178d9400b11f16cebdbd090f424fd8e2da277e79833dfaf232",
+  "SKILL.md": "11188d0df3e79c430ef3ae9ec95360b94c72ecd3745ce197e38bf3515eab70da",
   "arabic_forms_v23.py": "228403edd55c1e371b48f6ddabdef9c4192ad8db8d65c80feebb182107cf0f1d",
   "evals/evals.json": "0eed21f0640b24d8fff168fe2290f0ebbd1752508f9e694f51ca98a66a9b0897",
   "gateway.py": "c39d85b854d0b126acd314d08c4c86b760c40681ab283523ba0b17f8da7222ae",
@@ -63,6 +64,7 @@
   "scripts/extract_office_pdf.py": "4496ac8848ce211dc8a190f052d5e4daad896bff44f6e4a5438614fbfdb4a099",
   "scripts/fill_engine.py": "87ad046ba7777e42fb1feb8a37d248cc986be8c0eb2b23423c752d50874dfcf3",
   "scripts/fill_template.py": "5b31706264576a99ce2e2ffcb9a05e9317a47c415c00722d38a3d1f9e3055ae4",
+  "scripts/flat_pdf_overlay.py": "8ef5f5b7b74e0ced24f3a9822f4dd6e1875d664aab9ba78771c8e3976e3fbf54",
   "scripts/kuwait_fees.py": "7cc8de9d38026addac2ec50be8befea3c5c73fc72055dff23a4d4992463683db",
   "scripts/kuwait_identifiers.py": "dc93d6eb3437a19bcb78a1f06afdd1620b4ffbe20c0dbf13f4cc3b01681666b1",
   "scripts/kuwait_tafqeet.py": "adccafbf85cfa1dcd43c26f86c7e53a52d2175c55e05e60a9e64a9342ad31ed3",
@@ -79,7 +81,7 @@
   "scripts/self_test.py": "2f3e0c0cecbb8fbbfb7a0f9743d9949b8bc64efe13a26ce6adea43c4e45f217a",
   "scripts/smart_fill_pdf.py": "75d48d076307617cb2d0987e1ff56691c8689f5191d26a59ff14d751110516e0",
   "scripts/smart_text_parser.py": "492a83647b93a9409bd285cd75118aaf4f14d5c168f6d244ac3f75a3d1b1325c",
-  "scripts/strict_entry.py": "25b909087670058f318a8a95f1d7be402d2fe4cad3e8cbb935bc7dbee3f4fdbe",
+  "scripts/strict_entry.py": "4f3d476771fab6e17a6b9bef31f2da1706efb5aa5e9e9914adfa815382b7ec0d",
   "scripts/template_vault.py": "e76b7ad4358be1174a138366df4cd53b7df5c2847d2fa04c44e90cd199ebc546",
   "scripts/unified_data_forms.py": "4cfee2e5ffa624f3884425471c232162f7910534ebcc296b7adcc5442c59e917",
   "scripts/validate.py": "55c7069d5938d3a45ba0c8b74e1b17009b7f8561bf1f7de12920a4bc221f7f12",
@@ -96,5 +98,5 @@
   "templates/pifss_102_sample.json": "426e0c43ca6b0efc7afbd4e7bbfb63b95ccb0a27fd1e88563d5098352c51f46a",
   "templates/portal_bundle_sample.json": "04d776d74ef54728880d551adb9bc096f527bca4bbfef09bbfcc20ca478d7de7",
   "test_smartforms_suite.py": "8e45ae2309045872b097767c942ee3f1d71b257e757847aa81fba16e1478b743",
-  "tests/test_suite.py": "911d4a593c08e47fda4b7ab2d2247eb1f49107b1022c1603a47447363943a35d"
+  "tests/test_suite.py": "383c7f0fa379370094e8dfdde30232c94a6cc81273a36e8186a85d3664f5b3ca"
 }

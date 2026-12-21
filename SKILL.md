@@ -68,6 +68,7 @@ python3 ./scripts/strict_entry.py --help
 | `fill <tpl.docx\|tpl.xlsx> <data.json> <out> [--strict]` | Fill `{{key}}` placeholders in any Word or Excel template while preserving styles, RTL, and `@` text format for leading zeros. Reports unfilled keys instead of guessing. |
 | `fill-pdf inspect <form.pdf>` | List every AcroForm field name, type, value, and allowed options in any fillable PDF. |
 | `fill-pdf fill <form.pdf> <data.json> <out.pdf> [--strict] [--flatten]` | Fill any AcroForm PDF strictly with automatic post-fill read-back verification. |
+| `fill-flat-pdf <in.pdf> <overlays.json> <out.pdf>` | Draw verbatim Arabic/English text overlays at explicit `(page, x, y)` coordinates onto ANY non-fillable flat PDF. |
 
 ### 3. Passports & GCC / International Identifiers
 | Command | Purpose |
