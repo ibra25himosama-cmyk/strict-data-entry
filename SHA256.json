@@ -38,6 +38,7 @@
   "references/WORKFLOW_QUICK_REFERENCE.md": "716568533103a2e95607b642a8a6c5f5e15b3a064559dc0beb5e30088bdb11a1",
   "references/all-ai-filter.md": "bcd3d9fc68c50620d6d11319a3c95e0063747c8da4356302ba0be5a5bb893df1",
   "references/arabic_filenames_rules.md": "60ad5382c9ba0388ef55d2f08b4c47d13db25828869c3ed2a5bd2dd76102bcb6",
+  "references/arabic_names_dict.json": "ca76f14470b1c14c172c60f5e4846f72bc3bcd361378f8b4d42509959ba17954",
   "references/cleaning_strategies.md": "f744148f263c725470e822afc125c4e0749d32bc99b2e45683c1f103997017e7",
   "references/cli-cheatsheet.md": "f61963332bf12826d2008c6b258ffba2f8ad70961eea7bd97b72231c210f864f",
   "references/cli_and_details.md": "fb63eca5611a94236bb85cbc1b77ceb9106da882ce0f8955a7bc811cbae2ab81",
@@ -91,7 +92,7 @@
   "scripts/audit_log.py": "ba17fb79e8f60f0e7d6e634c6c60b5544b37cf8115e4e834e814f07c81ec12df",
   "scripts/batch_diff_audit.py": "78b58a8618faa5480e16eea6b38a4f966f9f745044215719849b6249d1334db5",
   "scripts/batch_fill.py": "73b489c0f9d9d3028968cc701df793b2b44779375f007a803116c9203253da72",
-  "scripts/batch_passports_to_excel.py": "fcb0235fe61f52a997a592ea6f9866d2357c7680cb7fd7b0c42fb453339c79ff",
+  "scripts/batch_passports_to_excel.py": "4c7774ebd1ef399e4ea0331256ac539ad19871937dcf82c08b1216b9fd9dfd55",
   "scripts/batch_runner.py": "c8be8c4f146a77c9db03e8b5f5874099c58b4f2c3f560009f9cef6f4032cf5c0",
   "scripts/bridge.py": "556a02fcbd9e8e1280fb99b352bcc3b563d931fffd5c5f821fe218feeb1480ce",
   "scripts/clean.py": "295d72da7aa4c55b85bb32a3e3c0f3f2ae2a685f1dfffe2ef7f145be51b65a31",
@@ -128,7 +129,7 @@
   "scripts/smart_text_parser.py": "492a83647b93a9409bd285cd75118aaf4f14d5c168f6d244ac3f75a3d1b1325c",
   "scripts/strict_entry.py": "17ca9fc5aece0625349eb3bc9f53cdccdeb87b8b524e42f425c83de9cfa65ca1",
   "scripts/template_vault.py": "e76b7ad4358be1174a138366df4cd53b7df5c2847d2fa04c44e90cd199ebc546",
-  "scripts/transliterate_ar.py": "b802b98fe241386518550908d82922ce0dcc06ec08fe36bc98ff4877ef770079",
+  "scripts/transliterate_ar.py": "ac4f559f2c968797c573b55adcdfab329f6f1f3ee62b542755271c230a414dee",
   "scripts/unified_data_forms.py": "4cfee2e5ffa624f3884425471c232162f7910534ebcc296b7adcc5442c59e917",
   "scripts/validate.py": "55c7069d5938d3a45ba0c8b74e1b17009b7f8561bf1f7de12920a4bc221f7f12",
   "scripts/validate_ids.py": "a0c51f450a3c28bdf9f98547faa35a0d19994580e660d68d3b25a4960c5f4718",
@@ -149,5 +150,5 @@
   "test_smartforms_suite.py": "8e45ae2309045872b097767c942ee3f1d71b257e757847aa81fba16e1478b743",
   "tests/humanizer_self_test.py": "ad76a4140626dacbd222ffe52defa00be7d43350642b8ea216ab8880b891cdb2",
   "tests/ocr_self_test.py": "c5499ee6c75fbd716f2d5eff6cd7e64c25cafaefa836814b6cc798b704114491",
-  "tests/test_suite.py": "651567644a800d8e90019ffe5e8497d1915a93af0701bb44dd574ef4be880d36"
+  "tests/test_suite.py": "4520e862737886b96df65dcf21971c0f28175d31a0038b4a394112cf95a67550"
 }

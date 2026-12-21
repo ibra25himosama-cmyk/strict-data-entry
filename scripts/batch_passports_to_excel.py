@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from extract_office_pdf import IMAGE_EXTENSIONS, SUPPORTED_EXTENSIONS, load_any  # noqa: E402
 from parse_passport_mrz import parse_mrz_text  # noqa: E402
 
-COLUMNS = [
+BASE_COLUMNS = [
     "source_file",
     "verification_status",
     "format",
@@ -45,7 +45,14 @@ COLUMNS = [
 ]
 
 
-def process_file(path: Path, ocr_lang: str, current_year: int | None) -> dict[str, str]:
+def process_file(
+    path: Path,
+    ocr_lang: str,
+    current_year: int | None,
+    *,
+    arabize_name: bool = False,
+    dict_path: Path | None = None,
+) -> dict[str, str]:
     mrz_ocr_args = [
         "--psm", "6",
         "-c", "tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<",
@@ -73,7 +80,7 @@ def process_file(path: Path, ocr_lang: str, current_year: int | None) -> dict[st
 
     fields: dict[str, Any] = res.get("fields", {})
     raw_lines: list[str] = res.get("raw_mrz", [])
-    return {
+    record: dict[str, str] = {
         "source_file": path.name,
         "verification_status": "PASS" if res["all_checks_valid"] else "FAIL",
         "format": str(res.get("format", "")),
@@ -94,21 +101,35 @@ def process_file(path: Path, ocr_lang: str, current_year: int | None) -> dict[st
         "warnings": " | ".join(res.get("warnings", [])),
     }
 
+    if arabize_name:
+        full_latin = f"{record['given_names']} {record['surname']}".strip()
+        if full_latin:
+            from transliterate_ar import transliterate_name  # noqa: E402
 
-def write_xlsx(records: list[dict[str, str]], out_path: Path) -> None:
+            tr = transliterate_name(full_latin, dict_path=dict_path)
+            record["arabic_name_suggested"] = tr["arabic_suggested"]
+            record["arabic_review_required"] = "YES"
+        else:
+            record["arabic_name_suggested"] = ""
+            record["arabic_review_required"] = ""
+
+    return record
+
+
+def write_xlsx(records: list[dict[str, str]], out_path: Path, columns: list[str]) -> None:
     import openpyxl  # type: ignore
 
     wb = openpyxl.Workbook()
     ws = wb.active
     ws.title = "Passports"
 
-    for c_idx, col in enumerate(COLUMNS, start=1):
+    for c_idx, col in enumerate(columns, start=1):
         cell = ws.cell(1, c_idx, col)
         cell.number_format = "@"
 
     for r_idx, rec in enumerate(records, start=2):
-        for c_idx, col in enumerate(COLUMNS, start=1):
-            cell = ws.cell(r_idx, c_idx, rec[col])
+        for c_idx, col in enumerate(columns, start=1):
+            cell = ws.cell(r_idx, c_idx, rec.get(col, ""))
             # Force Text format on every cell so leading zeros and dates stay verbatim
             cell.number_format = "@"
 
@@ -116,9 +137,9 @@ def write_xlsx(records: list[dict[str, str]], out_path: Path) -> None:
     wb.save(out_path)
 
 
-def write_csv(records: list[dict[str, str]], out_path: Path) -> None:
+def write_csv(records: list[dict[str, str]], out_path: Path, columns: list[str]) -> None:
     with out_path.open("w", encoding="utf-8-sig", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=COLUMNS)
+        writer = csv.DictWriter(f, fieldnames=columns)
         writer.writeheader()
         writer.writerows(records)
 
@@ -129,6 +150,12 @@ def main() -> int:
     parser.add_argument("output", type=Path, help="Output file path (.xlsx or .csv).")
     parser.add_argument("--ocr-lang", default="eng", help="OCR language for MRZ images (default: eng).")
     parser.add_argument("--current-year", type=int, default=None, help="Reference year for YY century pivot.")
+    parser.add_argument(
+        "--arabize-name",
+        action="store_true",
+        help="Append advisory arabic_name_suggested and arabic_review_required columns.",
+    )
+    parser.add_argument("--dict", dest="dict_path", type=Path, default=None, help="Optional extra Arabic names JSON dictionary.")
     args = parser.parse_args()
 
     files = sorted(
@@ -139,13 +166,26 @@ def main() -> int:
         print(f"No supported passport files found in {args.input_dir}", file=sys.stderr)
         return 1
 
-    records = [process_file(f, ocr_lang=args.ocr_lang, current_year=args.current_year) for f in files]
+    columns = list(BASE_COLUMNS)
+    if args.arabize_name:
+        columns.extend(["arabic_name_suggested", "arabic_review_required"])
+
+    records = [
+        process_file(
+            f,
+            ocr_lang=args.ocr_lang,
+            current_year=args.current_year,
+            arabize_name=args.arabize_name,
+            dict_path=args.dict_path,
+        )
+        for f in files
+    ]
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     if args.output.suffix.lower() == ".xlsx":
-        write_xlsx(records, args.output)
+        write_xlsx(records, args.output, columns)
     elif args.output.suffix.lower() == ".csv":
-        write_csv(records, args.output)
+        write_csv(records, args.output, columns)
     else:
         raise ValueError(f"Unsupported output extension '{args.output.suffix}'. Use .xlsx or .csv.")
 

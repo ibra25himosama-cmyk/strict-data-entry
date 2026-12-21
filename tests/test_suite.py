@@ -322,6 +322,8 @@ class TestStrictDataEntrySuite(unittest.TestCase):
             self.assertIn("VALUE_NOT_FOUND", rv_bad.stdout)
 
     def test_arabize_name(self) -> None:
+        import openpyxl
+
         r = run_cli("arabize-name", "MOHAMMED AHMED ALMUTAIRI", "--json-report")
         self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
         res = json.loads(r.stdout)
@@ -331,6 +333,36 @@ class TestStrictDataEntrySuite(unittest.TestCase):
         r2 = run_cli("arabize-name", "FATIMA AL ALI", "--json-report")
         self.assertEqual(r2.returncode, 0)
         self.assertEqual(json.loads(r2.stdout)["arabic_suggested"], "فاطمة العلي")
+
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d)
+            custom_dict = p / "dict.json"
+            custom_dict.write_text(json.dumps({"ERIKSSON": "إريكسون"}, ensure_ascii=False), encoding="utf-8")
+            r3 = run_cli("arabize-name", "ERIKSSON", "--dict", str(custom_dict), "--json-report")
+            self.assertEqual(r3.returncode, 0)
+            self.assertEqual(json.loads(r3.stdout)["arabic_suggested"], "إريكسون")
+
+            pdir = p / "passports"
+            pdir.mkdir()
+            (pdir / "p1.txt").write_text(
+                "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\n"
+                "L898902C36UTO7408122F1204159ZE184226B<<<<<10\n",
+                encoding="utf-8",
+            )
+            out_xlsx = p / "out.xlsx"
+            rb = run_cli(
+                "passports-batch", str(pdir), str(out_xlsx),
+                "--arabize-name", "--dict", str(custom_dict), "--current-year", "2026",
+            )
+            self.assertEqual(rb.returncode, 0, rb.stderr + rb.stdout)
+            wb = openpyxl.load_workbook(out_xlsx)
+            ws = wb.active
+            headers = [c.value for c in ws[1]]
+            self.assertIn("arabic_name_suggested", headers)
+            self.assertIn("arabic_review_required", headers)
+            row2 = {headers[i]: ws.cell(2, i + 1).value for i in range(len(headers))}
+            self.assertEqual(row2["arabic_review_required"], "YES")
+            self.assertIn("إريكسون", row2["arabic_name_suggested"])
 
 
 if __name__ == "__main__":

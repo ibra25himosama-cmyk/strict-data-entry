@@ -18,6 +18,7 @@ import argparse
 import json
 import re
 import sys
+from pathlib import Path
 from typing import Any
 
 # Common Arabic / GCC / Kuwait given names & surnames (uppercase normalized keys)
@@ -200,35 +201,55 @@ def phonetic_transliterate(word: str) -> str:
     return "".join(out)
 
 
-def transliterate_token(token: str) -> dict[str, str]:
+DEFAULT_DICT_PATH = Path(__file__).resolve().parent.parent / "references" / "arabic_names_dict.json"
+
+
+def _load_names_dict(extra_path: Path | None = None) -> dict[str, str]:
+    merged = dict(COMMON_NAMES)
+    for cand in (DEFAULT_DICT_PATH, extra_path):
+        if cand is not None and cand.is_file():
+            try:
+                raw = json.loads(cand.read_text(encoding="utf-8-sig"))
+                if isinstance(raw, dict):
+                    for k, v in raw.items():
+                        if not str(k).startswith("_") and isinstance(v, str) and v.strip():
+                            merged[str(k).upper().strip()] = v.strip()
+            except Exception:
+                pass
+    return merged
+
+
+def transliterate_token(token: str, names_dict: dict[str, str] | None = None) -> dict[str, str]:
+    lut = names_dict if names_dict is not None else _load_names_dict()
     up = token.upper().strip()
     if not up:
         return {"latin": token, "arabic": "", "source": "empty"}
 
     # Exact dictionary hit
-    if up in COMMON_NAMES:
-        return {"latin": up, "arabic": COMMON_NAMES[up], "source": "dictionary"}
+    if up in lut:
+        return {"latin": up, "arabic": lut[up], "source": "dictionary"}
 
     # Handle attached AL-/EL- prefix (e.g., ALALI, ALMUTAIRI, AL-SABAH)
     m = re.match(r"^(?:AL|EL)-?([A-Z]{2,})$", up)
     if m:
         rest = m.group(1)
-        if rest in COMMON_NAMES:
-            return {"latin": up, "arabic": f"ال{COMMON_NAMES[rest]}", "source": "dictionary_prefix"}
+        if rest in lut:
+            return {"latin": up, "arabic": f"ال{lut[rest]}", "source": "dictionary_prefix"}
         return {"latin": up, "arabic": f"ال{phonetic_transliterate(rest)}", "source": "phonetic_prefix"}
 
     # Handle ABDUL / ABDEL prefix attached to unknown suffix
     m_abd = re.match(r"^(?:ABDUL|ABDEL|ABDUR)-?([A-Z]{2,})$", up)
     if m_abd:
         rest = m_abd.group(1)
-        if rest in COMMON_NAMES:
-            return {"latin": up, "arabic": f"عبد{COMMON_NAMES[rest]}", "source": "dictionary_prefix"}
+        if rest in lut:
+            return {"latin": up, "arabic": f"عبد{lut[rest]}", "source": "dictionary_prefix"}
         return {"latin": up, "arabic": f"عبدال{phonetic_transliterate(rest)}", "source": "phonetic_prefix"}
 
     return {"latin": up, "arabic": phonetic_transliterate(up), "source": "phonetic_fallback"}
 
 
-def transliterate_name(full_name: str) -> dict[str, Any]:
+def transliterate_name(full_name: str, dict_path: Path | None = None) -> dict[str, Any]:
+    lut = _load_names_dict(dict_path)
     cleaned = re.sub(r"[<]+", " ", full_name).strip()
     raw_tokens = [t for t in re.split(r"[\s,]+", cleaned) if t]
 
@@ -238,13 +259,13 @@ def transliterate_name(full_name: str) -> dict[str, Any]:
         t = raw_tokens[i].upper()
         # Combine standalone "AL" + next token -> "ال..."
         if t in ("AL", "EL") and i + 1 < len(raw_tokens):
-            nxt = transliterate_token(raw_tokens[i + 1])
+            nxt = transliterate_token(raw_tokens[i + 1], lut)
             src = "dictionary_prefix" if nxt["source"] == "dictionary" else "phonetic_prefix"
             ar = nxt["arabic"] if nxt["arabic"].startswith("ال") else f"ال{nxt['arabic']}"
             results.append({"latin": f"{t} {raw_tokens[i + 1].upper()}", "arabic": ar, "source": src})
             i += 2
             continue
-        results.append(transliterate_token(t))
+        results.append(transliterate_token(t, lut))
         i += 1
 
     arabic_full = " ".join(r["arabic"] for r in results if r["arabic"])
@@ -266,10 +287,11 @@ def transliterate_name(full_name: str) -> dict[str, Any]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Advisory Latin-to-Arabic name transliterator.")
     parser.add_argument("name", help="Latin name (e.g. from passport MRZ).")
+    parser.add_argument("--dict", dest="dict_path", type=Path, default=None, help="Optional extra JSON dictionary.")
     parser.add_argument("--json-report", action="store_true", help="Output structured JSON report.")
     args = parser.parse_args()
 
-    res = transliterate_name(args.name)
+    res = transliterate_name(args.name, dict_path=args.dict_path)
     if args.json_report:
         print(json.dumps(res, ensure_ascii=False, indent=2))
     else:
