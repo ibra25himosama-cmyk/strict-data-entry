@@ -1,5 +1,11 @@
 # سجل الإصدارات (CHANGELOG)
 
+## v3.4.0 — 2026-12-21
+- إضافة حقل `full_name` موحّد في `parse_passport_mrz.py` (`TD3` / `TD2` / `TD1`) وفي `batch_passports_to_excel.py`.
+- إضافة كشف تلقائي لقصّ الاسم عند بلوغ حد ICAO في الـ MRZ (`POSSIBLE_NAME_TRUNCATION`).
+- إضافة استخراج تلقائي للاسم من المنطقة المرئية (`extract_viz_name_from_text`) لسطور `Full Name / Name / Surname / Given Names / الاسم` ومقارنته مع اسم الـ MRZ مع تحذير `VIZ_MRZ_NAME_MISMATCH`.
+- إضافة خيار `--full-name-viz` لإدخال ومطابقة الاسم الكامل من صفحة البيانات المرئية عند الحاجة.
+
 ## v3.3.0 — 2026-12-21
 - إضافة أداة تعريب أسماء الجوازات اللاتينية الاستشاري `scripts/transliterate_ar.py` (`arabize-name`) مع تحذير مراجعة بشرية إلزامي (`review_required: true`).
 - إضافة قاموس أسماء خارجي قابل للتعديل `references/arabic_names_dict.json` وخيار `--dict`.

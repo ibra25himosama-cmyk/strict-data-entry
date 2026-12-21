@@ -336,6 +336,37 @@ def validate_field_domains(fmt: str, lines: list[str], fields: dict[str, Any]) -
     return domain_flags
 
 
+def extract_viz_name_from_text(text: str) -> str | None:
+    """Best-effort extraction of labeled Visual Zone name lines from passport OCR/text."""
+    full_m = re.search(
+        r"^(?:full\s*name|holder(?:'s)?\s*name|name|الاسم\s*الكامل|الاسم)\s*[:\-]\s*(.+)$",
+        text,
+        flags=re.IGNORECASE | re.MULTILINE,
+    )
+    if full_m:
+        candidate = re.sub(r"\s+", " ", full_m.group(1)).strip()
+        if candidate and "<" not in candidate and len(candidate) >= 3:
+            return candidate
+
+    surname_m = re.search(
+        r"^(?:surname|last\s*name|family\s*name|اللقب|اسم\s*العائلة)\s*[:\-]\s*(.+)$",
+        text,
+        flags=re.IGNORECASE | re.MULTILINE,
+    )
+    given_m = re.search(
+        r"^(?:given\s*names?|first\s*names?|forenames?|الاسم\s*الأول|الأسماء)\s*[:\-]\s*(.+)$",
+        text,
+        flags=re.IGNORECASE | re.MULTILINE,
+    )
+    if surname_m or given_m:
+        given = re.sub(r"\s+", " ", given_m.group(1)).strip() if given_m else ""
+        surname = re.sub(r"\s+", " ", surname_m.group(1)).strip() if surname_m else ""
+        combined = " ".join(p for p in (given, surname) if p).strip()
+        if combined and "<" not in combined:
+            return combined
+    return None
+
+
 def parse_mrz_text(text: str, current_year: int | None = None, source_warnings: list[str] | None = None) -> dict[str, Any]:
     year = current_year if current_year is not None else datetime.date.today().year
     warnings = list(source_warnings or [])
@@ -371,8 +402,20 @@ def parse_mrz_text(text: str, current_year: int | None = None, source_warnings: 
         if not c["valid"]
     ]
     domain_flags = validate_field_domains(parsed["format"], parsed["raw_mrz"], parsed["fields"])
-    flags = check_flags + domain_flags
-    all_valid = len(check_flags) == 0 and len(domain_flags) == 0
+    viz_flags: list[str] = []
+
+    auto_viz = extract_viz_name_from_text(text)
+    if auto_viz:
+        parsed["fields"]["full_name_viz"] = auto_viz
+        mrz_full = re.sub(r"\s+", " ", parsed["fields"].get("full_name", "")).strip()
+        if auto_viz.upper() != mrz_full.upper():
+            viz_flags.append(
+                f"VIZ_MRZ_NAME_MISMATCH: viz={auto_viz!r} vs mrz={mrz_full!r} "
+                "(auto-extracted from Visual Zone; verify visually before final submission)"
+            )
+
+    flags = check_flags + domain_flags + viz_flags
+    all_valid = len(check_flags) == 0 and len(domain_flags) == 0 and len(viz_flags) == 0
 
     return {
         "detected": True,

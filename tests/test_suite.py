@@ -390,6 +390,19 @@ class TestStrictDataEntrySuite(unittest.TestCase):
         self.assertEqual(rv_res["fields"]["full_name_viz"], "ANNA MARIA SOPHIA ERIKSSON")
         self.assertTrue(any("VIZ_MRZ_NAME_MISMATCH" in f for f in rv_res["flags"]))
 
+        # Auto VIZ extraction from labeled OCR text (Surname + Given Names)
+        ocr_text = (
+            "Surname: ERIKSSON\n"
+            "Given Names: ANNA MARIA SOPHIA\n"
+            "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\n"
+            "L898902C36UTO7408122F1204159ZE184226B<<<<<10"
+        )
+        ra = run_cli("passport", "--text", ocr_text, "--current-year", "2026", "--json-report")
+        self.assertEqual(ra.returncode, 1)
+        ra_res = json.loads(ra.stdout)
+        self.assertEqual(ra_res["fields"]["full_name_viz"], "ANNA MARIA SOPHIA ERIKSSON")
+        self.assertTrue(any("VIZ_MRZ_NAME_MISMATCH" in f for f in ra_res["flags"]))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
