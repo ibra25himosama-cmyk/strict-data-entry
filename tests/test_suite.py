@@ -238,6 +238,28 @@ class TestStrictDataEntrySuite(unittest.TestCase):
             extracted = PdfReader(str(out_pdf)).pages[0].extract_text() or ""
             self.assertIn("00412", extracted)
 
+    def test_merged_ocr_and_humanizer_commands(self) -> None:
+        # mrz-scan works on official TD3 specimen
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d)
+            mrz_file = p / "mrz.txt"
+            mrz_file.write_text(
+                "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\n"
+                "L898902C36UTO7408122F1204159ZE184226B<<<<<10\n",
+                encoding="utf-8",
+            )
+            r_mrz = run_cli("mrz-scan", "--file", str(mrz_file), "--scan")
+            self.assertEqual(r_mrz.returncode, 0, r_mrz.stderr + r_mrz.stdout)
+            self.assertIn("TD3", r_mrz.stdout)
+
+            # humanize-lint responds cleanly
+            r_hl = run_cli("humanize-lint", "--help")
+            self.assertEqual(r_hl.returncode, 0, r_hl.stderr + r_hl.stdout)
+
+            # ocr-preflight responds cleanly
+            r_pf = run_cli("ocr-preflight", "--help")
+            self.assertEqual(r_pf.returncode, 0, r_pf.stderr + r_pf.stdout)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

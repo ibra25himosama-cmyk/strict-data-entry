@@ -1,0 +1,19 @@
+Pillow>=10
+pytesseract>=0.3.10
+PyMuPDF>=1.24
+
+# Optional modules for --tables on images and --qr
+opencv-python-headless>=4.8
+numpy>=1.24
+
+# Optional 1D barcode fallback, requires native libzbar
+pyzbar>=0.1.9
+
+# Optional safe export (Excel / Word)
+openpyxl>=3.1
+python-docx>=1.1
+
+# Optional embedded Data Analysis & Cleaning Suite (scripts/analyze.py, profile.py, clean.py)
+duckdb>=1.0
+pandas>=2.0
+# Optional format readers for DataPipelineCleaner: xlrd, pyarrow, pyyaml

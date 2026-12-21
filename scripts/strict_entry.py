@@ -67,11 +67,22 @@ COMMANDS: dict[str, tuple[Path, list[str]]] = {
     "dedup": (SCRIPTS_DIR / "entity_dedup_audit.py", []),
     "reconcile": (SCRIPTS_DIR / "reconcile_invoices.py", []),
     "xbrl": (SCRIPTS_DIR / "qayd_xbrl_patcher.py", []),
+    # Merged OCR Universal Core (v8) & Humanizer (v7)
+    "ocr": (ROOT_DIR / "ocr_core.py", []),
+    "ocr-preflight": (ROOT_DIR / "ocr_preflight.py", []),
+    "mrz-scan": (ROOT_DIR / "mrz_icao9303.py", []),
+    "prep-manuscript": (SCRIPTS_DIR / "prep_manuscript_pages.py", []),
+    "analyze": (SCRIPTS_DIR / "analyze.py", []),
+    "profile": (SCRIPTS_DIR / "profile.py", []),
+    "clean": (SCRIPTS_DIR / "clean.py", []),
+    "quality-report": (SCRIPTS_DIR / "quality_report.py", []),
+    "ocr-to-analysis": (SCRIPTS_DIR / "ocr_to_analysis.py", []),
+    "humanize-lint": (SCRIPTS_DIR / "humanizer_lint.py", []),
 }
 
 
 def print_help() -> None:
-    print("strict-data-entry v2.0 unified CLI")
+    print("strict-data-entry v3.0 unified CLI")
     print("Usage: python3 strict_entry.py <command> [args...]\n")
     print("Commands:")
     for cmd, (path, extra) in COMMANDS.items():

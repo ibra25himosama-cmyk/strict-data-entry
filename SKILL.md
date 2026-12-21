@@ -1,20 +1,24 @@
 ---
 name: strict-data-entry
-version: "2.0.0"
+version: "3.0.0"
 description: >-
-  Complete replacement and superset of smartforms for high-precision data entry,
-  universal document extraction, and form filling. Fill ANY existing form (Word .docx,
-  Excel .xlsx/.xlsm, AcroForm or flat PDF, XBRL/Qayd) PLUS 27 built-in official Kuwait
-  government/company/HR templates (MOI, MOCI, PACI, PIFSS Form 102, Baladia Form 1,
-  MOJ, driving licenses, contracts, salary certs, visas). Extract verbatim from Office,
-  OpenDocument, PDF, HTML, XML, RTF, EML, Markdown, TXT, and images (preprocessed
-  Arabic+English OCR). Parse & verify ALL ICAO Doc 9303 passports (TD3/TD2/TD1),
-  validate Kuwait Civil IDs, IBAN (MOD-97), GCC phones, JSON schemas, reconcile/dedup
-  datasets, sanitize exports, check portal bundles, and produce SHA-256 audit trails—
-  strictly following user instructions with zero fabrication or unrequested changes.
+  Unified superset replacing smartforms, ocr-universal-core, humanizer, and
+  arabic-filenames. High-precision data entry, universal extraction (Office, ODF,
+  PDF, HTML, XML, RTF, EML, MD, TXT, Images with OCR/QR/ZATCA/barcode, Arabic
+  manuscript prep, tabular SQL/cleaning), universal form filling (ANY Word/Excel/
+  AcroForm/flat PDF/XBRL + 27 official Kuwait templates), ALL ICAO Doc 9303
+  passports (TD1/TD2/TD3/MRV-A/MRV-B), GCC/IBAN/schema validation, SHA-256 audit
+  trails, clean Arabic natural-space filenames, and opt-in humanizer polishing.
 ---
 
-# Strict Data Entry & Universal Forms Master (v2.0.0)
+# Strict Data Entry & Universal Forms Master (v3.0.0)
+
+This skill is the **complete unified replacement** combining:
+1. **`strict-data-entry`** (strict verbatim adherence, zero fabrication, unified CLI, universal AcroForm/flat PDF/DOCX/XLSX fillers, GCC/IBAN validators, SHA-256 audit log).
+2. **`smartforms`** (27 official Kuwait templates, 10-authority government catalog, 47-tool `gateway.py`, `fill_engine.py`, `pipeline_v8.py`, `validate_kuwait.py`, `portable_guard.py`, `qayd_xbrl_patcher.py`).
+3. **`ocr-universal-core`** (`ocr_core.py`, `ocr_preflight.py`, `mrz_icao9303.py`, `prep_manuscript_pages.py`, QR/ZATCA TLV, `analyze.py` SQL read-only via DuckDB or built-in SQLite, `profile.py`, 7-stage `clean.py`, `quality_report.py`).
+4. **`arabic-filenames`** (natural-space Arabic/bilingual filename formatting for all user-facing deliverables — see [arabic_filenames_rules.md](./references/arabic_filenames_rules.md)).
+5. **`humanizer`** (opt-in prose polish & AI-pattern linting via `humanize-lint` — **only run when explicitly requested**; never silently rewrite verbatim extracted/entered data — see [humanizer_patterns.md](./references/humanizer_patterns.md) & [all-ai-filter.md](./references/all-ai-filter.md)).
 
 This skill is the **complete drop-in replacement and expanded successor** to
 `smartforms`. It preserves all 27 official Kuwait templates, 10-authority government
@@ -89,6 +93,18 @@ All `smartforms` capabilities remain directly accessible:
 | `portal-bundle <file>` | Validate readiness for Sahel / As'hal / MOI / MOCI portal bundles (`execution_authorized: false`). |
 | `tafqeet` / `fees` | Arabic amount-to-words (KWD/Fils) and Kuwait residency/civil ID fee calculation (`include_civil_id=True` default). |
 | `sanitize` / `expiry-audit` / `dedup` / `reconcile` / `xbrl` | Formula-injection sanitization, expiry auditing, duplicate/entity reconciliation, invoice reconciliation, and Qayd/XBRL patching. |
+
+### 5. Merged OCR Universal Core, Arabic Filenames & Humanizer
+| Command | Purpose |
+| :--- | :--- |
+| `ocr <file> --lang ara+eng [--pages ...] [--qr] [--tables]` | Full local OCR/QR/ZATCA/barcode extractor (`ocr_core.py`) with confidence summary, document classification, and direct export (`--export-json/csv/md/html/xlsx/docx`). |
+| `ocr-preflight <file> --quality --compact` | Read-only preflight check before OCR (dimensions, DPI, page limits). |
+| `mrz-scan --file <txt> --scan` | Multi-format ICAO 9303 MRZ scanner (`TD1`/`TD2`/`TD3`/`MRV-A`/`MRV-B`) with advisory OCR noise repair (`review_required: true`). |
+| `prep-manuscript <img_or_dir> <out_dir> [--split-spreads]` | Split RTL book spreads (right page first), deskew, crop, and normalize lighting for manuscript OCR. |
+| `analyze` / `profile` / `clean` / `quality-report` / `ocr-to-analysis` | Read-only SQL analysis (DuckDB or built-in SQLite fallback), 7-stage tabular cleaning (`DataPipelineCleaner`), and quality reporting. |
+| `humanize-lint <file>` | **Opt-in only:** lint AI-sounding Arabic/English prose. Never alter verbatim data-entry outputs without explicit user request. |
+
+**User-facing Filename Rule (`arabic-filenames`):** When saving/exporting/zipping downloadable user-facing deliverables, use natural spaces between words instead of `_` or `-`, strip BiDi/tatweel/invalid OS characters, keep names concise (`< 100` chars), and follow [arabic_filenames_rules.md](./references/arabic_filenames_rules.md). (Do not rename programmatic code/config files.)
 
 ## References
 - Official Kuwait Forms Catalog: [OFFICIAL_KUWAIT_FORMS_DIRECTORY.md](./references/OFFICIAL_KUWAIT_FORMS_DIRECTORY.md) & [official_kuwait_forms_catalog.json](./references/official_kuwait_forms_catalog.json)

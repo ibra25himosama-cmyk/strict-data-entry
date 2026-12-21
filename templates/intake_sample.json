@@ -1,0 +1,21 @@
+{
+  "schema": "data-entry-master/intake/v1",
+  "source_file": "sample_civil_id_and_iban.pdf",
+  "execution_authorized": false,
+  "review_required": true,
+  "record": {
+    "full_name_ar": "أحمد علي الصباح",
+    "civil_id": "290010112345",
+    "iban": "KW81CBKU0000000000001234560101",
+    "passport_number": "L898902C3"
+  },
+  "field_sources": {
+    "full_name_ar": "ocr_labeled",
+    "civil_id": "ocr",
+    "iban": "ocr",
+    "passport_number": "passport"
+  },
+  "warnings": [
+    "All extracted fields require human review before commit."
+  ]
+}

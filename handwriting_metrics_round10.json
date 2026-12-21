@@ -1,0 +1,90 @@
+{
+  "train_original": 1078,
+  "train_augmented": 9695,
+  "epochs": 100,
+  "threshold": 0.8,
+  "validation_selection": "max coverage with <=2% aggregate and <=4% each angle error on validation",
+  "test": {
+    "-25": {
+      "old": {
+        "n": 360,
+        "correct": 225,
+        "accepted": 196,
+        "accepted_correct": 159,
+        "accepted_wrong": 37
+      },
+      "new": {
+        "n": 360,
+        "correct": 348,
+        "accepted": 334,
+        "accepted_correct": 331,
+        "accepted_wrong": 3
+      }
+    },
+    "-12": {
+      "old": {
+        "n": 360,
+        "correct": 334,
+        "accepted": 294,
+        "accepted_correct": 291,
+        "accepted_wrong": 3
+      },
+      "new": {
+        "n": 360,
+        "correct": 341,
+        "accepted": 334,
+        "accepted_correct": 330,
+        "accepted_wrong": 4
+      }
+    },
+    "0": {
+      "old": {
+        "n": 360,
+        "correct": 343,
+        "accepted": 333,
+        "accepted_correct": 327,
+        "accepted_wrong": 6
+      },
+      "new": {
+        "n": 360,
+        "correct": 342,
+        "accepted": 335,
+        "accepted_correct": 329,
+        "accepted_wrong": 6
+      }
+    },
+    "12": {
+      "old": {
+        "n": 360,
+        "correct": 338,
+        "accepted": 320,
+        "accepted_correct": 314,
+        "accepted_wrong": 6
+      },
+      "new": {
+        "n": 360,
+        "correct": 348,
+        "accepted": 336,
+        "accepted_correct": 331,
+        "accepted_wrong": 5
+      }
+    },
+    "25": {
+      "old": {
+        "n": 360,
+        "correct": 218,
+        "accepted": 180,
+        "accepted_correct": 144,
+        "accepted_wrong": 36
+      },
+      "new": {
+        "n": 360,
+        "correct": 351,
+        "accepted": 341,
+        "accepted_correct": 335,
+        "accepted_wrong": 6
+      }
+    }
+  },
+  "limitation": "historical sample split; rotated isolated Western digits, no word recognition or writer-disjoint validation"
+}
