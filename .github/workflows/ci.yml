@@ -26,5 +26,8 @@ jobs:
       - name: Run unit & integration tests
         run: python -B tests/test_suite.py
 
+      - name: Verify merged self-tests syntax
+        run: python -B -m py_compile tests/ocr_self_test.py tests/humanizer_self_test.py self_test.py
+
       - name: Run skill health diagnostics
         run: python -B scripts/strict_entry.py doctor

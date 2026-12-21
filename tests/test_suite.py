@@ -260,6 +260,11 @@ class TestStrictDataEntrySuite(unittest.TestCase):
             r_pf = run_cli("ocr-preflight", "--help")
             self.assertEqual(r_pf.returncode, 0, r_pf.stderr + r_pf.stdout)
 
+    def test_rename_arabic(self) -> None:
+        r = run_cli("rename", "إشعارات_خصم-نوفمبر2026_Q4ـنهائي .pdf")
+        self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
+        self.assertEqual(r.stdout.strip(), "إشعارات خصم نوفمبر 2026 Q4 نهائي.pdf")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
