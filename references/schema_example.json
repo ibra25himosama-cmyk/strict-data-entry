@@ -1,0 +1,32 @@
+{
+  "strict_columns": true,
+  "columns": {
+    "id": {
+      "required": true,
+      "unique": true,
+      "exact_length": 5,
+      "pattern": "^[0-9]{5}$"
+    },
+    "name": {
+      "required": true,
+      "min_length": 2
+    },
+    "phone": {
+      "required": false,
+      "pattern": "^[0-9]{8,15}$"
+    },
+    "nationality": {
+      "required": false,
+      "exact_length": 3,
+      "pattern": "^[A-Z]{3}$"
+    },
+    "date_of_birth": {
+      "required": false,
+      "date_format": "%Y-%m-%d"
+    },
+    "status": {
+      "required": false,
+      "enum": ["ACTIVE", "PENDING", "EXPIRED"]
+    }
+  }
+}

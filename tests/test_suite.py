@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Automated unit & integration test suite for strict-data-entry toolkit."""
+
+from __future__ import annotations
+
+import csv
+import json
+import pathlib
+import subprocess
+import sys
+import tempfile
+import unittest
+
+SCRIPTS = pathlib.Path(__file__).resolve().parent.parent / "scripts"
+CLI = SCRIPTS / "strict_entry.py"
+
+
+def run_cli(*args: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, str(CLI), *args],
+        capture_output=True,
+        text=True,
+    )
+
+
+class TestStrictDataEntrySuite(unittest.TestCase):
+    def test_verify_pass_and_fail(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d)
+            src, ok, bad = p / "src.csv", p / "ok.csv", p / "bad.csv"
+            rows = [["id", "name"], ["00412", "أحمد العلي"], ["00413", ""]]
+            bad_rows = [["id", "name"], ["412", "احمد العلي"], ["00413", "N/A"]]
+            for path, data in [(src, rows), (ok, rows), (bad, bad_rows)]:
+                with path.open("w", encoding="utf-8", newline="") as f:
+                    csv.writer(f).writerows(data)
+
+            self.assertEqual(run_cli("verify", str(src), str(ok)).returncode, 0)
+            r_bad = run_cli("verify", str(src), str(bad))
+            self.assertEqual(r_bad.returncode, 1)
+            self.assertIn("00412", r_bad.stdout)
+            self.assertIn("أحمد العلي", r_bad.stdout)
+
+    def test_passport_td3_td1_and_tampered(self) -> None:
+        td3_ok = (
+            "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\n"
+            "L898902C36UTO7408122F1204159ZE184226B<<<<<10"
+        )
+        td3_bad = (
+            "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\n"
+            "L898902C46UTO7408122F1204159ZE184226B<<<<<10"
+        )
+        td1_ok = (
+            "I<UTOD231458907<<<<<<<<<<<<<<<\n"
+            "7408122F1204159UTO<<<<<<<<<<<6\n"
+            "ERIKSSON<<ANNA<MARIA<<<<<<<<<<"
+        )
+        self.assertEqual(run_cli("passport", "--text", td3_ok, "--current-year", "2026").returncode, 0)
+        self.assertEqual(run_cli("passport", "--text", td1_ok, "--current-year", "2026").returncode, 0)
+        r_bad = run_cli("passport", "--text", td3_bad, "--current-year", "2026")
+        self.assertEqual(r_bad.returncode, 1)
+        self.assertIn("CHECK_DIGIT_FAILED", r_bad.stdout)
+
+    def test_passport_domain_flags(self) -> None:
+        noisy = (
+            "P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<C<<<\n"
+            "L898902C36UT07408122F1204159ZE184226B<<<<<10"
+        )
+        r = run_cli("passport", "--text", noisy, "--current-year", "2026")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("INVALID_FIELD_CHAR", r.stdout)
+        self.assertIn("SUSPICIOUS_FILLER_NOISE", r.stdout)
+
+    def test_kuwait_civil_id_checksum(self) -> None:
+        # Construct a valid 12-digit Kuwait Civil ID dynamically using official weights
+        weights = (2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2)
+        base11 = "29005120001"
+        cd = 11 - (sum(int(base11[i]) * weights[i] for i in range(11)) % 11)
+        if cd >= 10:
+            base11 = "29005120002"
+            cd = 11 - (sum(int(base11[i]) * weights[i] for i in range(11)) % 11)
+        valid_id = f"{base11}{cd}"
+        bad_id = f"{base11}{(cd + 1) % 10}"
+
+        self.assertEqual(run_cli("validate-id", "kuwait-civil-id", valid_id).returncode, 0)
+        self.assertEqual(run_cli("validate-id", "kuwait-civil-id", bad_id).returncode, 1)
+        self.assertEqual(run_cli("validate-id", "kuwait-civil-id", "12345").returncode, 1)
+
+    def test_iban_and_gcc_phone_and_email(self) -> None:
+        # Valid Kuwait IBAN (MOD-97)
+        self.assertEqual(run_cli("validate-id", "iban", "KW81CBKU0000000000001234560101").returncode, 0)
+        self.assertEqual(run_cli("validate-id", "iban", "KW00CBKU0000000000001234560101").returncode, 1)
+        self.assertEqual(run_cli("validate-id", "gcc-phone", "+96550123456").returncode, 0)
+        self.assertEqual(run_cli("validate-id", "gcc-phone", "123").returncode, 1)
+        self.assertEqual(run_cli("validate-id", "email", "user@example.com").returncode, 0)
+        self.assertEqual(run_cli("validate-id", "email", "not-an-email").returncode, 1)
+
+    def test_fill_docx_and_xlsx_templates(self) -> None:
+        import openpyxl
+        from docx import Document
+
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d)
+            data_json = p / "data.json"
+            data_json.write_text(json.dumps({"name": "أحمد العلي", "id": "00412"}, ensure_ascii=False), encoding="utf-8")
+
+            # DOCX
+            tpl_d = p / "tpl.docx"
+            out_d = p / "out.docx"
+            doc = Document()
+            doc.add_paragraph("الاسم: {{name}} | الرقم: {{id}}")
+            doc.save(tpl_d)
+            r_d = run_cli("fill", str(tpl_d), str(data_json), str(out_d), "--strict")
+            self.assertEqual(r_d.returncode, 0)
+            filled_doc = Document(out_d)
+            self.assertEqual(filled_doc.paragraphs[0].text, "الاسم: أحمد العلي | الرقم: 00412")
+
+            # XLSX (leading zero preserved as text)
+            tpl_x = p / "tpl.xlsx"
+            out_x = p / "out.xlsx"
+            wb = openpyxl.Workbook()
+            ws = wb.active
+            ws["A1"] = "{{id}}"
+            ws["B1"] = "{{missing_key}}"
+            wb.save(tpl_x)
+            r_x_strict = run_cli("fill", str(tpl_x), str(data_json), str(out_x), "--strict")
+            self.assertEqual(r_x_strict.returncode, 1)
+            wb2 = openpyxl.load_workbook(out_x)
+            ws2 = wb2.active
+            self.assertEqual(ws2["A1"].value, "00412")
+            self.assertEqual(ws2["A1"].number_format, "@")
+            self.assertEqual(ws2["B1"].value, "{{missing_key}}")
+
+    def test_schema_and_audit_and_extract(self) -> None:
+        schema = SCRIPTS.parent / "references" / "schema_example.json"
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d)
+            good = p / "good.csv"
+            good.write_text(
+                "id,name,phone,nationality,date_of_birth,status\n"
+                "00412,أحمد العلي,0501234567,KWT,1990-05-01,ACTIVE\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(run_cli("validate", str(good), str(schema)).returncode, 0)
+
+            audit = p / "audit.jsonl"
+            r_a = run_cli("audit", str(good), str(good), "--log-file", str(audit))
+            self.assertEqual(r_a.returncode, 0)
+            entry = json.loads(audit.read_text(encoding="utf-8").strip())
+            self.assertTrue(entry["verification"]["exact_match"])
+            self.assertEqual(len(entry["source"]["sha256"]), 64)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
