@@ -84,6 +84,8 @@ COMMANDS: dict[str, tuple[Path, list[str]]] = {
     "arabize-name": (SCRIPTS_DIR / "transliterate_ar.py", []),
     "gcc-pii": (SCRIPTS_DIR / "gcc_pii.py", []),
     "zatca-qr": (SCRIPTS_DIR / "zatca_qr.py", []),
+    "key-diff": (SCRIPTS_DIR / "key_diff.py", []),
+    "fuzzy-dedup": (SCRIPTS_DIR / "fuzzy_dedup.py", []),
 }
 
 

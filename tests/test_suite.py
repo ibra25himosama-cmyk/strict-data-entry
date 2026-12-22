@@ -464,6 +464,33 @@ class TestStrictDataEntrySuite(unittest.TestCase):
         self.assertTrue(any("INVALID_TIMESTAMP" in f for f in flags))
         self.assertTrue(any("VAT_EXCEEDS_TOTAL" in f for f in flags))
 
+    def test_key_diff_and_fuzzy_dedup(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d)
+            s = p / "src.csv"
+            t = p / "tgt.csv"
+            s.write_text("id,name\n001,أحمد العلي\n002,فاطمة سالم\n", encoding="utf-8")
+            # Reordered rows + 1 changed + 1 added
+            t.write_text("id,name\n002,فاطمة سالم\n001,احمد العلي\n003,سالم حمد\n", encoding="utf-8")
+
+            r_eq = run_cli("key-diff", str(s), str(s), "--key", "id")
+            self.assertEqual(r_eq.returncode, 0, r_eq.stderr)
+
+            r_df = run_cli("key-diff", str(s), str(t), "--key", "id", "--json-report")
+            self.assertEqual(r_df.returncode, 1)
+            df = json.loads(r_df.stdout)
+            self.assertEqual(df["added_count"], 1)
+            self.assertEqual(df["removed_count"], 0)
+            self.assertEqual(df["changed_count"], 1)
+            self.assertEqual(df["changed"][0]["key"], "001")
+
+            fd_csv = p / "names.csv"
+            fd_csv.write_text("name\nأحمد العلي\nاحمد العلي\nMOHAMMED SALEM\nMUHAMMAD SALEM\nخالد سعد\n", encoding="utf-8")
+            r_fd = run_cli("fuzzy-dedup", str(fd_csv), "--column", "name", "--threshold", "85", "--json-report")
+            self.assertEqual(r_fd.returncode, 1)
+            fd = json.loads(r_fd.stdout)
+            self.assertGreaterEqual(fd["suspected_pair_count"], 2)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
