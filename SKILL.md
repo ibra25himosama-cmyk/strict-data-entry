@@ -1,6 +1,6 @@
 ---
 name: strict-data-entry
-version: "3.7.0"
+version: "3.8.0"
 description: >-
   Unified superset replacing smartforms, ocr-universal-core, humanizer, and
   arabic-filenames. High-precision data entry, universal extraction (Office, ODF,
@@ -50,6 +50,11 @@ international passports, GCC/international checksums, and SHA-256 audit logging.
    (`post_fill_qa.py` / `verify_data_entry.py` / `smart_fill_pdf.py`) → (5) Portal
    bundle validation & SHA-256 audit log*. See
    [FIVE_STAGE_FILLING_DETAILS.md](./references/FIVE_STAGE_FILLING_DETAILS.md).
+7. **Template Immutability & Create-New-If-Missing:** **Never modify or overwrite an
+   existing template/source file in place**—always write filled output to a **new file**.
+   If the form/template requested by the user **does not exist**, **create a brand-new
+   file** (`.docx` / `.xlsx` / `.pdf`) containing strictly the provided fields and
+   values (Arabic `RTL`, Text `@` format for IDs/leading zeros, zero fabrication).
 
 ## Unified CLI ([strict_entry.py](./scripts/strict_entry.py))
 

@@ -491,6 +491,46 @@ class TestStrictDataEntrySuite(unittest.TestCase):
             fd = json.loads(r_fd.stdout)
             self.assertGreaterEqual(fd["suspected_pair_count"], 2)
 
+    def test_template_immutability_and_create_new(self) -> None:
+        import openpyxl
+        from docx import Document
+
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d)
+            data_json = p / "data.json"
+            data_json.write_text(json.dumps({"الاسم": "أحمد العلي", "الرقم": "00412"}, ensure_ascii=False), encoding="utf-8")
+
+            # 1. Existing template must NEVER be overwritten in place
+            tpl = p / "tpl.docx"
+            doc = Document()
+            doc.add_paragraph("{{الاسم}}")
+            doc.save(tpl)
+            r_block = run_cli("fill", str(tpl), str(data_json), str(tpl), "--json-report")
+            self.assertEqual(r_block.returncode, 1)
+            self.assertIn("TEMPLATE_OVERWRITE_BLOCKED", r_block.stdout)
+
+            # 2. Missing DOCX template -> creates a brand-new DOCX
+            missing_d = p / "nonexistent.docx"
+            new_d = p / "created.docx"
+            r_cd = run_cli("fill", str(missing_d), str(data_json), str(new_d), "--json-report")
+            self.assertEqual(r_cd.returncode, 0, r_cd.stderr + r_cd.stdout)
+            self.assertTrue(json.loads(r_cd.stdout)["created_new_file"])
+            self.assertTrue(new_d.exists())
+            cdoc = Document(new_d)
+            self.assertEqual(cdoc.tables[0].rows[2].cells[1].text, "00412")
+
+            # 3. Missing XLSX template -> creates a brand-new RTL XLSX with '@' text format
+            missing_x = p / "nonexistent.xlsx"
+            new_x = p / "created.xlsx"
+            r_cx = run_cli("fill", str(missing_x), str(data_json), str(new_x), "--json-report")
+            self.assertEqual(r_cx.returncode, 0, r_cx.stderr + r_cx.stdout)
+            self.assertTrue(json.loads(r_cx.stdout)["created_new_file"])
+            wb = openpyxl.load_workbook(new_x)
+            ws = wb.active
+            self.assertTrue(ws.views.sheetView[0].rightToLeft)
+            self.assertEqual(ws.cell(3, 2).value, "00412")
+            self.assertEqual(ws.cell(3, 2).number_format, "@")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
