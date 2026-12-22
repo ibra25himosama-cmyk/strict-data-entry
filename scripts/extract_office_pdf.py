@@ -970,9 +970,21 @@ def load_any(
         return load_plain_text(path, mode=mode, table_idx=table_idx)
     if suffix in IMAGE_EXTENSIONS:
         return load_image(path, ocr_lang=ocr_lang, tesseract_extra_args=tesseract_extra_args)
+    try:
+        from markitdown import MarkItDown  # type: ignore
+
+        md = MarkItDown()
+        converted = md.convert(str(path))
+        return _text_to_dict(
+            converted.text_content or "",
+            str(path),
+            warnings=[f"Extracted via optional markitdown backend for extension '{suffix}'."],
+        )
+    except ImportError:
+        pass
     raise ValueError(
         f"Unsupported file extension '{suffix}' for {path}. "
-        f"Supported: {sorted(SUPPORTED_EXTENSIONS)}"
+        f"Supported: {sorted(SUPPORTED_EXTENSIONS)} (or install optional 'markitdown')."
     )
 
 

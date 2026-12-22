@@ -437,6 +437,7 @@ def main() -> int:
     parser.add_argument("--current-year", type=int, default=None, help="Reference year for 2-digit YY pivot.")
     parser.add_argument("--full-name-viz", default=None, help="Full name from passport Visual Zone (data page) to verify against MRZ.")
     parser.add_argument("--arabize-name", action="store_true", help="Attach advisory Arabic transliteration (review required).")
+    parser.add_argument("--use-passporteye", action="store_true", help="Use optional PassportEye ROI detector for tilted passport images.")
     parser.add_argument("--json-report", action="store_true", help="Output structured JSON report.")
     args = parser.parse_args()
 
@@ -444,29 +445,50 @@ def main() -> int:
         raw_text = args.text
         warnings: list[str] = []
     elif args.file is not None:
-        mrz_ocr_args = [
-            "--psm", "6",
-            "-c", "tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<",
-        ]
-        extracted = load_any(
-            args.file,
-            mode="text",
-            ocr_lang=args.ocr_lang,
-            tesseract_extra_args=mrz_ocr_args,
-        )
-        warnings = extracted.get("warnings", [])
-        raw_text = extracted.get("text", "")
-        result = parse_mrz_text(raw_text, current_year=args.current_year, source_warnings=warnings)
-        if not result["detected"] and args.file.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff", ".bmp"}:
-            # Retry once with default Tesseract segmentation when whitelist+psm6 drops '<' fillers
-            extracted_fb = load_any(args.file, mode="text", ocr_lang=args.ocr_lang)
-            result_fb = parse_mrz_text(
-                extracted_fb.get("text", ""),
-                current_year=args.current_year,
-                source_warnings=extracted_fb.get("warnings", []),
+        is_img = args.file.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff", ".bmp"}
+        result = None
+        if args.use_passporteye and is_img:
+            try:
+                from passporteye import read_mrz  # type: ignore
+
+                pe = read_mrz(str(args.file))
+                if pe is not None:
+                    d_pe = pe.to_dict()
+                    raw_pe = d_pe.get("raw_text", "")
+                    if raw_pe:
+                        result = parse_mrz_text(
+                            raw_pe,
+                            current_year=args.current_year,
+                            source_warnings=["Extracted via optional PassportEye MRZ ROI detector."],
+                        )
+            except ImportError:
+                pass
+
+        if result is None:
+            mrz_ocr_args = [
+                "--psm", "6",
+                "-c", "tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<",
+            ]
+            extracted = load_any(
+                args.file,
+                mode="text",
+                ocr_lang=args.ocr_lang,
+                tesseract_extra_args=mrz_ocr_args,
             )
-            if result_fb["detected"]:
-                result = result_fb
+            warnings = extracted.get("warnings", [])
+            if args.use_passporteye and is_img:
+                warnings.append("PassportEye not installed (pip install PassportEye); fell back to Tesseract OCR.")
+            raw_text = extracted.get("text", "")
+            result = parse_mrz_text(raw_text, current_year=args.current_year, source_warnings=warnings)
+            if not result["detected"] and is_img:
+                extracted_fb = load_any(args.file, mode="text", ocr_lang=args.ocr_lang)
+                result_fb = parse_mrz_text(
+                    extracted_fb.get("text", ""),
+                    current_year=args.current_year,
+                    source_warnings=extracted_fb.get("warnings", []),
+                )
+                if result_fb["detected"]:
+                    result = result_fb
     else:
         raw_text = sys.stdin.read()
         warnings = []

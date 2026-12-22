@@ -403,6 +403,29 @@ class TestStrictDataEntrySuite(unittest.TestCase):
         self.assertEqual(ra_res["fields"]["full_name_viz"], "ANNA MARIA SOPHIA ERIKSSON")
         self.assertTrue(any("VIZ_MRZ_NAME_MISMATCH" in f for f in ra_res["flags"]))
 
+    def test_gcc_pii_and_arabic_digits(self) -> None:
+        # Arabic-Indic digit normalization
+        r_n = run_cli("gcc-pii", "normalize-digits", "٢٩٠٠٥١٢٠٠٠١٨")
+        self.assertEqual(r_n.returncode, 0, r_n.stderr)
+        self.assertEqual(r_n.stdout.strip(), "290051200018")
+
+        # Scan with Arabic-Indic Kuwait Civil ID + IBAN + phone + email
+        sample = "المدني: ٢٩٠٠٥١٢٠٠٠١٨ | IBAN: KW81CBKU0000000000001234560101 | هاتف: +96550123456 | a@b.com"
+        r_s = run_cli("gcc-pii", "scan", "--text", sample, "--json-report")
+        self.assertEqual(r_s.returncode, 0, r_s.stderr)
+        types = {f["type"] for f in json.loads(r_s.stdout)["findings"]}
+        self.assertIn("KUWAIT_CIVIL_ID", types)
+        self.assertIn("GCC_IBAN", types)
+        self.assertIn("GCC_PHONE", types)
+        self.assertIn("EMAIL", types)
+
+        # Redact
+        r_r = run_cli("gcc-pii", "redact", "--text", sample, "--json-report")
+        self.assertEqual(r_r.returncode, 0)
+        red = json.loads(r_r.stdout)["redacted_text"]
+        self.assertIn("[REDACTED:KUWAIT_CIVIL_ID]", red)
+        self.assertNotIn("290051200018", red)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
