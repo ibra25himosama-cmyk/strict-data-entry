@@ -1,6 +1,6 @@
 ---
 name: strict-data-entry
-version: "3.8.0"
+version: "3.8.1"
 description: >-
   Unified superset replacing smartforms, ocr-universal-core, humanizer, and
   arabic-filenames. High-precision data entry, universal extraction (Office, ODF,
@@ -29,9 +29,11 @@ international passports, GCC/international checksums, and SHA-256 audit logging.
 
 ## Non-Negotiable Rules
 
-1. **Zero Fabrication:** Never invent, guess, autocomplete, or infer missing values,
-   dates, numbers, or illegible/scanned PDF text. Leave unknown fields blank (or use
-   the user's exact placeholder) and flag them explicitly.
+1. **Zero Fabrication (Leave Unmentioned Fields Blank):** Never invent, guess,
+   autocomplete, infer, or insert default values for any field not explicitly
+   mentioned by the user or source. Leave every unmentioned field **strictly blank
+   (`""`)** — do **not** insert `"N/A"`, `"-"`, `"TBD"`, `"غير متوفر"`, or
+   placeholder text unless the user explicitly requested that exact placeholder.
 2. **Zero Scope Creep:** Execute *only* what the user explicitly requested. Do not
    add extra columns, commentary, translations, sorting, deduplication, or formatting
    tweaks unless requested.
