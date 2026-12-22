@@ -426,6 +426,44 @@ class TestStrictDataEntrySuite(unittest.TestCase):
         self.assertIn("[REDACTED:KUWAIT_CIVIL_ID]", red)
         self.assertNotIn("290051200018", red)
 
+    def test_zatca_qr(self) -> None:
+        r_enc = run_cli(
+            "zatca-qr", "encode",
+            "--seller", "شركة الاختبار التجارية",
+            "--vat", "300000000000003",
+            "--timestamp", "2026-12-22T07:30:00Z",
+            "--total", "115.00",
+            "--vat-total", "15.00",
+        )
+        self.assertEqual(r_enc.returncode, 0, r_enc.stderr)
+        b64 = r_enc.stdout.strip()
+
+        r_dec = run_cli("zatca-qr", "decode", b64, "--json-report")
+        self.assertEqual(r_dec.returncode, 0, r_dec.stderr)
+        dec = json.loads(r_dec.stdout)
+        self.assertTrue(dec["ok"])
+        self.assertEqual(dec["fields"]["seller_name"], "شركة الاختبار التجارية")
+
+        r_lint_ok = run_cli("zatca-qr", "lint", b64, "--json-report")
+        self.assertEqual(r_lint_ok.returncode, 0, r_lint_ok.stderr)
+        self.assertTrue(json.loads(r_lint_ok.stdout)["valid"])
+
+        # Bad VAT + VAT > total must fail lint
+        r_bad_enc = run_cli(
+            "zatca-qr", "encode",
+            "--seller", "Test",
+            "--vat", "12345",
+            "--timestamp", "not-a-date",
+            "--total", "10.00",
+            "--vat-total", "50.00",
+        )
+        r_lint_bad = run_cli("zatca-qr", "lint", r_bad_enc.stdout.strip(), "--json-report")
+        self.assertEqual(r_lint_bad.returncode, 1)
+        flags = json.loads(r_lint_bad.stdout)["flags"]
+        self.assertTrue(any("INVALID_VAT_NUMBER" in f for f in flags))
+        self.assertTrue(any("INVALID_TIMESTAMP" in f for f in flags))
+        self.assertTrue(any("VAT_EXCEEDS_TOTAL" in f for f in flags))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

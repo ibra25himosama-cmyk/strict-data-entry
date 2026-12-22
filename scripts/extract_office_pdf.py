@@ -659,11 +659,27 @@ def load_pdf(path: Path, mode: str = "auto", table_idx: int = 0) -> dict[str, An
             "Do NOT guess content; use OCR or ask the user for a text/image transcription."
         )
 
+    if mode == "table" and not tables:
+        try:
+            import camelot  # type: ignore
+
+            for flavor in ("lattice", "stream"):
+                cam_tables = camelot.read_pdf(str(path), pages="all", flavor=flavor)
+                if cam_tables and len(cam_tables) > 0:
+                    for ct in cam_tables:
+                        rows = [["" if c is None else str(c) for c in r] for r in ct.df.values.tolist()]
+                        if rows:
+                            tables.append(rows)
+                    warnings.append(f"Extracted PDF tables using optional camelot backend (flavor={flavor}).")
+                    break
+        except ImportError:
+            pass
+
     if mode == "table" or (mode == "auto" and tables):
         if not tables:
             raise ValueError(
                 f"No tables extracted from {path} using backend '{engine}'. "
-                "Try --mode text or install pdfplumber for PDF table extraction."
+                "Try --mode text or install pdfplumber / camelot for PDF table extraction."
             )
         if len(tables) > 1:
             warnings.append(
