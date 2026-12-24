@@ -86,6 +86,7 @@ COMMANDS: dict[str, tuple[Path, list[str]]] = {
     "zatca-qr": (SCRIPTS_DIR / "zatca_qr.py", []),
     "key-diff": (SCRIPTS_DIR / "key_diff.py", []),
     "fuzzy-dedup": (SCRIPTS_DIR / "fuzzy_dedup.py", []),
+    "local-ai": (SCRIPTS_DIR / "local_ai_ollama.py", []),
 }
 
 

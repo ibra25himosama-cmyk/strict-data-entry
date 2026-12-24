@@ -43,6 +43,10 @@ python3 scripts/strict_entry.py validate-id iban KW81CBKU0000000000001234560101
 python3 scripts/strict_entry.py rename "إشعارات_خصم-نوفمبر2026.pdf"
 python3 scripts/strict_entry.py gateway official-forms --local-only
 python3 scripts/strict_entry.py audit source.csv target.csv --log-file audit.jsonl
+python3 scripts/strict_entry.py local-ai status
+python3 scripts/strict_entry.py local-ai --profile balanced pipeline form.pdf --fields civil_id,iban,expiry_date,notes --arabize --glossary kuwait --localize-keys notes --cross-check -o data.json
+python3 scripts/strict_entry.py local-ai extract-and-fill form.pdf template.docx filled.docx --fields civil_id,iban,notes --arabize --glossary kuwait
+python3 scripts/strict_entry.py local-ai batch ./incoming ./extracted --fields civil_id,iban,notes --resume --fallback-tesseract
 python3 -B tests/test_suite.py
 ```
 
