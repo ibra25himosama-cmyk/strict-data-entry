@@ -452,6 +452,49 @@ class LocalAiOllamaTests(unittest.TestCase):
             self.assertIn("ollama pull qwen3:4b", sh_path.read_text(encoding="utf-8"))
             self.assertIn("ollama pull qwen2.5-coder:14b", ps1_path.read_text(encoding="utf-8"))
 
+    def test_prepare_dataset_and_training_dry_run(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            src_dir = Path(tmp) / "src"
+            lbl_dir = Path(tmp) / "lbl"
+            out_dir = Path(tmp) / "ds"
+            src_dir.mkdir()
+            lbl_dir.mkdir()
+
+            (src_dir / "a.txt").write_text("Civil ID: 290051200019\nNotes: Renewal", encoding="utf-8")
+            (lbl_dir / "a.json").write_text(json.dumps({"civil_id": "290051200019", "notes": "تجديد"}), encoding="utf-8")
+            (src_dir / "b.txt").write_text("Civil ID: 290051200019\nNotes: Transfer", encoding="utf-8")
+            (lbl_dir / "b.json").write_text(json.dumps({"civil_id": "290051200019", "notes": "تحويل"}), encoding="utf-8")
+            (src_dir / "bad.txt").write_text("Civil ID: 999999999999", encoding="utf-8")
+            (lbl_dir / "bad.json").write_text(json.dumps({"civil_id": "999999999999"}), encoding="utf-8")
+
+            rc = mod.main(["prepare-dataset", str(src_dir), str(lbl_dir), str(out_dir), "--val-ratio", "0.5"])
+            self.assertEqual(rc, 0)
+
+            manifest = json.loads((out_dir / "dataset_manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["train_count"], 1)
+            self.assertEqual(manifest["val_count"], 1)
+            self.assertEqual(manifest["rejected_invalid_count"], 1)
+
+            dry = subprocess.run(
+                [
+                    sys.executable,
+                    "-B",
+                    str(ROOT_DIR / "training" / "train_qlora_unsloth.py"),
+                    "--train-file",
+                    str(out_dir / "train.jsonl"),
+                    "--val-file",
+                    str(out_dir / "val.jsonl"),
+                    "--dry-run",
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(dry.returncode, 0, dry.stderr)
+            info = json.loads(dry.stdout)
+            self.assertEqual(info["train_records"], 1)
+            self.assertEqual(info["val_records"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

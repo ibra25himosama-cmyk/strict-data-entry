@@ -1443,6 +1443,114 @@ def cmd_setup_script(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_prepare_dataset(args: argparse.Namespace) -> int:
+    """Build validated train.jsonl and val.jsonl chat datasets from source texts + verified JSON labels."""
+    import random
+
+    source_dir = Path(args.source_dir)
+    labels_path = Path(args.labels)
+    out_dir = Path(args.output_dir)
+    if not source_dir.is_dir():
+        print(f"Source directory not found: {source_dir}", file=sys.stderr)
+        return 1
+    if not labels_path.exists():
+        print(f"Labels path not found: {labels_path}", file=sys.stderr)
+        return 1
+
+    system_prompt = args.system_prompt or (
+        "You are a strict data-entry extraction engine for official Kuwaiti forms. "
+        "Extract values verbatim as valid JSON. Return null for any missing or unclear value. "
+        "NEVER alter Civil ID, passport number, MRZ, IBAN, phone, email, date, or amount."
+    )
+
+    label_pairs: list[tuple[str, dict[str, Any]]] = []
+    if labels_path.is_file():
+        raw_labels = json.loads(labels_path.read_text(encoding="utf-8"))
+        if not isinstance(raw_labels, list):
+            print("Labels JSON file must be a list of {file/json_file, data} objects (from review-html).", file=sys.stderr)
+            return 1
+        for item in raw_labels:
+            if not isinstance(item, dict) or not isinstance(item.get("data"), dict):
+                continue
+            ref_name = str(item.get("file") or item.get("json_file") or "")
+            stem = Path(ref_name).stem
+            if stem:
+                label_pairs.append((stem, item["data"]))
+    else:
+        for jp in sorted(labels_path.glob("*.json")):
+            if jp.name.endswith(".audit.json") or jp.name == "batch_summary.json":
+                continue
+            obj = json.loads(jp.read_text(encoding="utf-8"))
+            if isinstance(obj, dict):
+                label_pairs.append((jp.stem, obj))
+
+    examples: list[dict[str, Any]] = []
+    rejected: list[dict[str, Any]] = []
+    missing_sources: list[str] = []
+
+    for stem, data in label_pairs:
+        src_file = None
+        for ext in (".txt", ".md", ".csv"):
+            cand = source_dir / f"{stem}{ext}"
+            if cand.exists():
+                src_file = cand
+                break
+        if src_file is None:
+            missing_sources.append(stem)
+            continue
+
+        if not args.allow_invalid:
+            val = validate_extracted_fields(data)
+            if not val["valid"]:
+                rejected.append({"stem": stem, "errors": val["errors"]})
+                continue
+
+        src_text = src_file.read_text(encoding="utf-8").strip()
+        examples.append(
+            {
+                "messages": [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": src_text},
+                    {"role": "assistant", "content": json.dumps(data, ensure_ascii=False)},
+                ]
+            }
+        )
+
+    rng = random.Random(args.seed)
+    rng.shuffle(examples)
+    if len(examples) >= 2 and args.val_ratio > 0:
+        val_count = max(1, int(round(len(examples) * args.val_ratio)))
+        val_rows = examples[:val_count]
+        train_rows = examples[val_count:]
+    else:
+        train_rows = examples
+        val_rows = []
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    train_path = out_dir / "train.jsonl"
+    val_path = out_dir / "val.jsonl"
+    train_text = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in train_rows)
+    val_text = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in val_rows)
+    train_path.write_text(train_text, encoding="utf-8")
+    val_path.write_text(val_text, encoding="utf-8")
+
+    manifest = {
+        "train_file": str(train_path),
+        "train_count": len(train_rows),
+        "train_sha256": _sha256_bytes(train_text.encode("utf-8")),
+        "val_file": str(val_path),
+        "val_count": len(val_rows),
+        "val_sha256": _sha256_bytes(val_text.encode("utf-8")),
+        "rejected_invalid_count": len(rejected),
+        "rejected_invalid": rejected,
+        "missing_sources": missing_sources,
+    }
+    manifest_path = out_dir / "dataset_manifest.json"
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps(manifest, ensure_ascii=False, indent=2))
+    return 0 if train_rows else 2
+
+
 def _add_pipeline_common_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--ocr-model", help="Ollama VLM model for OCR (overrides --profile).")
     p.add_argument("--extract-model", help="Ollama model for JSON extraction (overrides --profile).")
@@ -1578,6 +1686,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_setup.add_argument("--format", choices=("sh", "ps1"), default="sh", help="Output script format (default: sh).")
     p_setup.add_argument("--output", "-o", help="Optional output file path (stdout if omitted).")
     p_setup.set_defaults(func=cmd_setup_script)
+
+    # prepare-dataset
+    p_ds = sub.add_parser("prepare-dataset", help="Build validated train.jsonl/val.jsonl datasets for QLoRA fine-tuning.")
+    p_ds.add_argument("source_dir", help="Directory containing source .txt/.md/.csv files.")
+    p_ds.add_argument("labels", help="Batch JSON directory or reviewed_corrected.json file from review-html.")
+    p_ds.add_argument("output_dir", help="Output directory for train.jsonl, val.jsonl, and dataset_manifest.json.")
+    p_ds.add_argument("--val-ratio", type=float, default=0.15, help="Validation split ratio (default: 0.15).")
+    p_ds.add_argument("--seed", type=int, default=42, help="Random seed for split (default: 42).")
+    p_ds.add_argument("--system-prompt", help="Optional custom system prompt for training examples.")
+    p_ds.add_argument("--allow-invalid", action="store_true", help="Include records even if ID validation fails.")
+    p_ds.set_defaults(func=cmd_prepare_dataset)
 
     return parser
 
