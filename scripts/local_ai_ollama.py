@@ -379,22 +379,49 @@ def validate_extracted_fields(data: Any) -> dict[str, Any]:
         sys.path.insert(0, str(SCRIPTS_DIR))
     import validate_ids as vid  # type: ignore[import-not-found]
 
+    arabic_digits_trans = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
     checked: list[dict[str, Any]] = []
     errors: list[dict[str, Any]] = []
+    warnings: list[dict[str, Any]] = []
 
     for k, v in data.items():
         if not isinstance(v, str) or not v.strip():
             continue
         norm = _normalize_key(k)
+        raw_val = v.strip()
+        ascii_val = raw_val.translate(arabic_digits_trans)
+        has_arabic_digits = ascii_val != raw_val
         result: dict[str, Any] | None = None
         if norm in ("civil_id", "kuwait_civil_id") or norm.endswith("_civil_id"):
-            result = vid.validate_kuwait_civil_id(v.strip())
+            result = vid.validate_kuwait_civil_id(raw_val)
+            if has_arabic_digits and not result.get("valid"):
+                ascii_check = vid.validate_kuwait_civil_id(ascii_val)
+                warnings.append(
+                    {
+                        "field": k,
+                        "code": "ARABIC_INDIC_DIGITS_DETECTED",
+                        "raw": raw_val,
+                        "ascii_candidate": ascii_val,
+                        "ascii_valid": bool(ascii_check.get("valid")),
+                    }
+                )
         elif norm == "iban" or norm.endswith("_iban"):
-            result = vid.validate_iban(v.strip())
+            result = vid.validate_iban(raw_val)
         elif norm in ("phone", "mobile", "tel", "telephone") or norm.endswith(("_phone", "_mobile")):
-            result = vid.validate_gcc_phone(v.strip())
+            result = vid.validate_gcc_phone(raw_val)
+            if has_arabic_digits and not result.get("valid"):
+                ascii_check = vid.validate_gcc_phone(ascii_val)
+                warnings.append(
+                    {
+                        "field": k,
+                        "code": "ARABIC_INDIC_DIGITS_DETECTED",
+                        "raw": raw_val,
+                        "ascii_candidate": ascii_val,
+                        "ascii_valid": bool(ascii_check.get("valid")),
+                    }
+                )
         elif norm == "email" or norm.endswith("_email"):
-            result = vid.validate_email(v.strip())
+            result = vid.validate_email(raw_val)
 
         if result is not None:
             entry = {"field": k, **result}
@@ -402,7 +429,7 @@ def validate_extracted_fields(data: Any) -> dict[str, Any]:
             if not result.get("valid", False):
                 errors.append(entry)
 
-    return {"valid": len(errors) == 0, "checked": checked, "errors": errors}
+    return {"valid": len(errors) == 0, "checked": checked, "errors": errors, "warnings": warnings}
 
 
 def _write_output(text: str, output_path: str | None) -> None:
@@ -497,12 +524,16 @@ def _transform_json_values(
 
 
 def cmd_status(args: argparse.Namespace) -> int:
+    defaults = {r: _resolve_model(None, r, args.profile) for r in ("ocr", "extract", "translate", "arabize")}
     report: dict[str, Any] = {
         "host": args.host,
         "reachable": False,
         "installed_models": [],
+        "active_profile": args.profile or "balanced",
         "profiles": PROFILES,
-        "defaults": {r: _resolve_model(None, r, args.profile) for r in ("ocr", "extract", "translate", "arabize")},
+        "defaults": defaults,
+        "missing_models": [],
+        "pull_commands": [],
         "kuwait_glossary_available": DEFAULT_GLOSSARY_KUWAIT.exists(),
         "tesseract_available": bool(shutil.which("tesseract")),
         "recommended": RECOMMENDED_MODELS,
@@ -511,6 +542,10 @@ def cmd_status(args: argparse.Namespace) -> int:
         models = ollama_list_models(args.host, timeout=args.timeout)
         report["reachable"] = True
         report["installed_models"] = models
+        installed_set = set(models)
+        missing = sorted({m for m in defaults.values() if m not in installed_set})
+        report["missing_models"] = missing
+        report["pull_commands"] = [f"ollama pull {m}" for m in missing]
     except RuntimeError as exc:
         report["error"] = str(exc)
 
@@ -523,6 +558,12 @@ def cmd_status(args: argparse.Namespace) -> int:
         print(f"Status: ONLINE ({len(report['installed_models'])} models installed)")
         for m in report["installed_models"]:
             print(f"  - {m}")
+        if report["missing_models"]:
+            print(f"\nMissing for profile '{report['active_profile']}':")
+            for cmd in report["pull_commands"]:
+                print(f"  {cmd}")
+        else:
+            print(f"\nAll models ready for profile '{report['active_profile']}'.")
     else:
         print(f"Status: OFFLINE ({report.get('error', '')})")
     print(f"Tesseract fallback: {'AVAILABLE' if report['tesseract_available'] else 'NOT FOUND'}")
@@ -1059,6 +1100,48 @@ def cmd_extract_and_fill(args: argparse.Namespace) -> int:
     return 0
 
 
+def _export_batch_csv(rows: list[dict[str, Any]], out_path: Path) -> None:
+    import csv
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fieldnames: list[str] = ["_source_file", "_status", "_cross_check_mismatches", "_validation_errors"]
+    for row in rows:
+        for k in row.keys():
+            if k not in fieldnames:
+                fieldnames.append(k)
+    with out_path.open("w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames, extrasaction="ignore")
+        writer.writeheader()
+        for row in rows:
+            writer.writerow(row)
+
+
+def _export_batch_xlsx(rows: list[dict[str, Any]], out_path: Path) -> bool:
+    """Export batch rows to Excel (.xlsx) with '@' text format on all cells to preserve leading zeros."""
+    try:
+        import openpyxl  # type: ignore[import-not-found]
+    except ImportError:
+        return False
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fieldnames: list[str] = ["_source_file", "_status", "_cross_check_mismatches", "_validation_errors"]
+    for row in rows:
+        for k in row.keys():
+            if k not in fieldnames:
+                fieldnames.append(k)
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = "Extracted"
+    ws.append(fieldnames)
+    for row in rows:
+        values = ["" if row.get(k) is None else str(row.get(k)) for k in fieldnames]
+        ws.append(values)
+        r_idx = ws.max_row
+        for c_idx in range(1, len(fieldnames) + 1):
+            ws.cell(row=r_idx, column=c_idx).number_format = "@"
+    wb.save(str(out_path))
+    return True
+
+
 def cmd_batch(args: argparse.Namespace) -> int:
     in_dir = Path(args.input_dir)
     out_dir = Path(args.output_dir)
@@ -1076,6 +1159,7 @@ def cmd_batch(args: argparse.Namespace) -> int:
     files = sorted(p for p in in_dir.iterdir() if p.is_file() and p.suffix.lower() in supported)
 
     summary_items: list[dict[str, Any]] = []
+    export_rows: list[dict[str, Any]] = []
     for path in files:
         out_json = out_dir / f"{path.stem}.json"
         audit_json = out_dir / f"{path.stem}.json.audit.json"
@@ -1086,6 +1170,17 @@ def cmd_batch(args: argparse.Namespace) -> int:
                 prev_audit = json.loads(audit_json.read_text(encoding="utf-8"))
                 if prev_audit.get("source_sha256") == src_sha:
                     summary_items.append({"file": path.name, "status": "SKIPPED_UNCHANGED", "output": str(out_json)})
+                    prev_data = json.loads(out_json.read_text(encoding="utf-8"))
+                    if isinstance(prev_data, dict):
+                        export_rows.append(
+                            {
+                                **prev_data,
+                                "_source_file": path.name,
+                                "_status": "SKIPPED_UNCHANGED",
+                                "_cross_check_mismatches": len(prev_audit.get("cross_check_issues") or []),
+                                "_validation_errors": len((prev_audit.get("validation") or {}).get("errors") or []),
+                            }
+                        )
                     continue
             except Exception:
                 pass
@@ -1117,22 +1212,56 @@ def cmd_batch(args: argparse.Namespace) -> int:
             )
             out_json.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
             audit_json.write_text(json.dumps(audit, ensure_ascii=False, indent=2), encoding="utf-8")
+            status = "OK" if audit["validation"]["valid"] else "VALIDATION_ERROR"
             summary_items.append(
                 {
                     "file": path.name,
-                    "status": "OK" if audit["validation"]["valid"] else "VALIDATION_ERROR",
+                    "status": status,
                     "output": str(out_json),
                     "cross_check_mismatches": len(audit["cross_check_issues"]),
                 }
             )
+            if isinstance(data, dict):
+                export_rows.append(
+                    {
+                        **data,
+                        "_source_file": path.name,
+                        "_status": status,
+                        "_cross_check_mismatches": len(audit["cross_check_issues"]),
+                        "_validation_errors": len(audit["validation"]["errors"]),
+                    }
+                )
         except Exception as exc:
             summary_items.append({"file": path.name, "status": "ERROR", "error": str(exc)})
+            export_rows.append(
+                {
+                    "_source_file": path.name,
+                    "_status": "ERROR",
+                    "_cross_check_mismatches": 0,
+                    "_validation_errors": str(exc),
+                }
+            )
+
+    exports: dict[str, str] = {}
+    if args.export_csv:
+        csv_path = Path(args.export_csv)
+        _export_batch_csv(export_rows, csv_path)
+        exports["csv"] = str(csv_path)
+    if args.export_xlsx:
+        xlsx_path = Path(args.export_xlsx)
+        if _export_batch_xlsx(export_rows, xlsx_path):
+            exports["xlsx"] = str(xlsx_path)
+        else:
+            fallback_csv = xlsx_path.with_suffix(".csv")
+            _export_batch_csv(export_rows, fallback_csv)
+            exports["csv_fallback"] = str(fallback_csv)
 
     summary = {
         "total": len(files),
         "ok": sum(1 for i in summary_items if i["status"] == "OK"),
         "skipped": sum(1 for i in summary_items if i["status"] == "SKIPPED_UNCHANGED"),
         "errors": sum(1 for i in summary_items if i["status"] in ("ERROR", "VALIDATION_ERROR")),
+        "exports": exports,
         "items": summary_items,
     }
     summary_path = out_dir / "batch_summary.json"
@@ -1259,6 +1388,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_batch.add_argument("output_dir", help="Output directory for JSON, audit files, and batch_summary.json.")
     p_batch.add_argument("--resume", action="store_true", help="Skip files already processed with matching SHA-256.")
     p_batch.add_argument("--validate-ids", action="store_true", help="Validate recognized ID/IBAN/phone/email fields.")
+    p_batch.add_argument("--export-csv", help="Optional path to export all batch rows as UTF-8 BOM CSV.")
+    p_batch.add_argument("--export-xlsx", help="Optional path to export all batch rows as text-safe Excel (.xlsx).")
     _add_pipeline_common_args(p_batch)
     p_batch.set_defaults(func=cmd_batch)
 

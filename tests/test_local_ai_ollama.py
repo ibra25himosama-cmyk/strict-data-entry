@@ -343,6 +343,66 @@ class LocalAiOllamaTests(unittest.TestCase):
             audit = json.loads(Path(f"{out.with_suffix('.data.json')}.audit.json").read_text(encoding="utf-8"))
             self.assertEqual(audit["fill_status"], "BLOCKED_BY_VALIDATION")
 
+    def test_status_reports_missing_models_for_profile(self) -> None:
+        proc = subprocess.run(
+            [
+                sys.executable,
+                "-B",
+                str(ROOT_DIR / "scripts" / "strict_entry.py"),
+                "local-ai",
+                "--host",
+                self.host,
+                "--profile",
+                "light",
+                "status",
+                "--json",
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        report = json.loads(proc.stdout)
+        self.assertEqual(report["active_profile"], "light")
+        self.assertIn("qwen2.5vl:3b", report["missing_models"])
+        self.assertIn("ollama pull qwen3:4b", report["pull_commands"])
+
+    def test_validate_warns_on_arabic_indic_digits(self) -> None:
+        res = mod.validate_extracted_fields({"civil_id": "٢٩٠٠٥١٢٠٠٠١٨"})
+        self.assertFalse(res["valid"])
+        self.assertEqual(len(res["warnings"]), 1)
+        self.assertEqual(res["warnings"][0]["code"], "ARABIC_INDIC_DIGITS_DETECTED")
+        self.assertEqual(res["warnings"][0]["ascii_candidate"], "290051200018")
+
+    def test_batch_export_csv(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            in_dir = Path(tmp) / "in"
+            out_dir = Path(tmp) / "out"
+            csv_out = out_dir / "all.csv"
+            in_dir.mkdir()
+            (in_dir / "doc1.txt").write_text("Civil ID: 290051200018\nNotes: Renewal request", encoding="utf-8")
+
+            rc = mod.main(
+                [
+                    "--host",
+                    self.host,
+                    "batch",
+                    str(in_dir),
+                    str(out_dir),
+                    "--fields",
+                    "civil_id,notes",
+                    "--export-csv",
+                    str(csv_out),
+                ]
+            )
+            self.assertEqual(rc, 0)
+            self.assertTrue(csv_out.exists())
+            content = csv_out.read_text(encoding="utf-8-sig")
+            self.assertIn("_source_file", content)
+            self.assertIn("290051200018", content)
+            summary = json.loads((out_dir / "batch_summary.json").read_text(encoding="utf-8"))
+            self.assertEqual(summary["exports"]["csv"], str(csv_out))
+
 
 if __name__ == "__main__":
     unittest.main()
