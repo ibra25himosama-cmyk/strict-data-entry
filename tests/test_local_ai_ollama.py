@@ -403,6 +403,55 @@ class LocalAiOllamaTests(unittest.TestCase):
             summary = json.loads((out_dir / "batch_summary.json").read_text(encoding="utf-8"))
             self.assertEqual(summary["exports"]["csv"], str(csv_out))
 
+    def test_specialized_glossary_aliases_load(self) -> None:
+        for alias, expected_term in (
+            ("moi", "وزارة الداخلية"),
+            ("pam", "الهيئة العامة للقوى العاملة"),
+            ("moci", "وزارة التجارة والصناعة"),
+            ("accounting", "ميزان المراجعة"),
+        ):
+            g = mod._load_glossary(alias)
+            self.assertIsInstance(g, dict)
+            self.assertIn(expected_term, g.values())
+
+    def test_review_html_includes_only_flagged_by_default(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            bdir = Path(tmp)
+            # Clean record
+            (bdir / "ok.json").write_text(json.dumps({"civil_id": "290051200018"}), encoding="utf-8")
+            (bdir / "ok.json.audit.json").write_text(
+                json.dumps({"source_file": "ok.pdf", "validation": {"valid": True, "errors": [], "warnings": []}, "cross_check_issues": []}),
+                encoding="utf-8",
+            )
+            # Flagged record
+            (bdir / "bad.json").write_text(json.dumps({"civil_id": "999999999999"}), encoding="utf-8")
+            (bdir / "bad.json.audit.json").write_text(
+                json.dumps(
+                    {
+                        "source_file": "bad.pdf",
+                        "validation": {"valid": False, "errors": [{"field": "civil_id", "flags": ["INVALID"]}], "warnings": []},
+                        "cross_check_issues": [],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            out_html = bdir / "review.html"
+            rc = mod.main(["review-html", str(bdir), "-o", str(out_html)])
+            self.assertEqual(rc, 0)
+            html_text = out_html.read_text(encoding="utf-8")
+            self.assertIn("bad.pdf", html_text)
+            self.assertNotIn("ok.pdf", html_text)
+            self.assertIn("تصدير JSON المصحّح", html_text)
+
+    def test_setup_script_sh_and_ps1(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            sh_path = Path(tmp) / "setup.sh"
+            ps1_path = Path(tmp) / "setup.ps1"
+            self.assertEqual(mod.main(["--profile", "light", "setup-script", "--format", "sh", "-o", str(sh_path)]), 0)
+            self.assertEqual(mod.main(["--profile", "high", "setup-script", "--format", "ps1", "-o", str(ps1_path)]), 0)
+            self.assertIn("ollama pull qwen3:4b", sh_path.read_text(encoding="utf-8"))
+            self.assertIn("ollama pull qwen2.5-coder:14b", ps1_path.read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -26,6 +26,9 @@ jobs:
       - name: Run unit & integration tests
         run: python -B tests/test_suite.py
 
+      - name: Run local-ai Ollama integration tests
+        run: python -B -m unittest tests/test_local_ai_ollama.py -v
+
       - name: Verify merged self-tests syntax
         run: python -B -m py_compile tests/ocr_self_test.py tests/humanizer_self_test.py self_test.py
 

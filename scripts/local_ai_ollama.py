@@ -34,7 +34,17 @@ from typing import Any
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
 ROOT_DIR = SCRIPTS_DIR.parent
-DEFAULT_GLOSSARY_KUWAIT = ROOT_DIR / "references" / "glossaries" / "kuwait_official_ar.json"
+GLOSSARY_DIR = ROOT_DIR / "references" / "glossaries"
+DEFAULT_GLOSSARY_KUWAIT = GLOSSARY_DIR / "kuwait_official_ar.json"
+GLOSSARY_ALIASES: dict[str, Path] = {
+    "kuwait": DEFAULT_GLOSSARY_KUWAIT,
+    "kw": DEFAULT_GLOSSARY_KUWAIT,
+    "kuwait-official": DEFAULT_GLOSSARY_KUWAIT,
+    "moi": GLOSSARY_DIR / "moi_ar.json",
+    "pam": GLOSSARY_DIR / "pam_ar.json",
+    "moci": GLOSSARY_DIR / "moci_ar.json",
+    "accounting": GLOSSARY_DIR / "accounting_ar.json",
+}
 
 DEFAULT_HOST = os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/")
 
@@ -464,8 +474,9 @@ def _parse_protected_keys(extra_csv: str | None) -> set[str]:
 def _load_glossary(path_or_alias: str | None) -> dict[str, str] | None:
     if not path_or_alias:
         return None
-    if path_or_alias.strip().lower() in ("kuwait", "kw", "kuwait-official"):
-        return json.loads(DEFAULT_GLOSSARY_KUWAIT.read_text(encoding="utf-8"))
+    alias_path = GLOSSARY_ALIASES.get(path_or_alias.strip().lower())
+    if alias_path is not None:
+        return json.loads(alias_path.read_text(encoding="utf-8"))
     return json.loads(Path(path_or_alias).read_text(encoding="utf-8"))
 
 
@@ -1270,6 +1281,168 @@ def cmd_batch(args: argparse.Namespace) -> int:
     return 0 if summary["errors"] == 0 else 2
 
 
+def cmd_review_html(args: argparse.Namespace) -> int:
+    """Generate a self-contained RTL Arabic HTML review page from a batch output directory."""
+    import html as html_lib
+
+    batch_dir = Path(args.batch_dir)
+    if not batch_dir.is_dir():
+        print(f"Batch directory not found: {batch_dir}", file=sys.stderr)
+        return 1
+    out_html = Path(args.output) if args.output else batch_dir / "review.html"
+
+    records: list[dict[str, Any]] = []
+    for audit_path in sorted(batch_dir.glob("*.json.audit.json")):
+        json_path = Path(str(audit_path).removesuffix(".audit.json"))
+        if not json_path.exists():
+            continue
+        try:
+            audit = json.loads(audit_path.read_text(encoding="utf-8"))
+            data = json.loads(json_path.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        val = audit.get("validation") or {}
+        val_errors = val.get("errors") or []
+        val_warnings = val.get("warnings") or []
+        cross_issues = audit.get("cross_check_issues") or []
+        has_issues = bool(val_errors or val_warnings or cross_issues)
+        if not args.all and not has_issues:
+            continue
+        records.append(
+            {
+                "file": Path(str(audit.get("source_file", json_path.name))).name,
+                "json_file": json_path.name,
+                "data": data if isinstance(data, dict) else {"value": data},
+                "errors": val_errors,
+                "warnings": val_warnings,
+                "cross_check_issues": cross_issues,
+            }
+        )
+
+    embedded_json = json.dumps(records, ensure_ascii=False).replace("</", "<\\/")
+    title_text = html_lib.escape("بوابة مراجعة البيانات المحلية — strict-data-entry")
+    page = f"""<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title_text}</title>
+<style>
+body{{font-family:system-ui,-apple-system,sans-serif;background:#f4f6f9;color:#111827;margin:0;padding:24px}}
+h1{{margin:0 0 8px;font-size:22px}}
+.bar{{display:flex;gap:12px;align-items:center;margin-bottom:20px;flex-wrap:wrap}}
+button{{background:#0f766e;color:#fff;border:0;padding:10px 16px;border-radius:8px;cursor:pointer;font-size:14px}}
+button:hover{{background:#115e59}}
+.card{{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px;margin-bottom:16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}}
+.badge{{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;margin-inline-start:6px}}
+.err{{background:#fee2e2;color:#991b1b}}
+.warn{{background:#fef3c7;color:#92400e}}
+.ok{{background:#dcfce7;color:#166534}}
+table{{width:100%;border-collapse:collapse;margin-top:10px}}
+th,td{{border-bottom:1px solid #e5e7eb;padding:8px;text-align:right;font-size:14px}}
+input{{width:100%;padding:6px 8px;border:1px solid #d1d5db;border-radius:6px;font-family:monospace;direction:ltr;text-align:left}}
+.notes{{font-size:12px;color:#6b7280;margin-top:8px}}
+</style>
+</head>
+<body>
+<h1>{title_text}</h1>
+<div class="bar">
+  <span id="summary"></span>
+  <button type="button" onclick="exportCorrected()">تصدير JSON المصحّح</button>
+</div>
+<div id="container"></div>
+<script>
+const RECORDS = {embedded_json};
+function render() {{
+  document.getElementById('summary').textContent = `السجلات المعروضة: ${{RECORDS.length}}`;
+  const root = document.getElementById('container');
+  root.innerHTML = '';
+  if (!RECORDS.length) {{
+    root.innerHTML = '<div class="card"><span class="badge ok">لا توجد أخطاء أو تحذيرات للمراجعة</span></div>';
+    return;
+  }}
+  RECORDS.forEach((rec, idx) => {{
+    const card = document.createElement('div');
+    card.className = 'card';
+    const badges = [];
+    if (rec.errors.length) badges.push(`<span class="badge err">أخطاء تحقق: ${{rec.errors.length}}</span>`);
+    if (rec.cross_check_issues.length) badges.push(`<span class="badge err">اختلاف مطابقة: ${{rec.cross_check_issues.length}}</span>`);
+    if (rec.warnings.length) badges.push(`<span class="badge warn">تحذيرات: ${{rec.warnings.length}}</span>`);
+    if (!badges.length) badges.push('<span class="badge ok">سليم</span>');
+    let rows = '';
+    for (const [k, v] of Object.entries(rec.data)) {{
+      const safeVal = (v === null || v === undefined) ? '' : String(v).replace(/"/g, '&quot;');
+      rows += `<tr><th>${{k}}</th><td><input data-idx="${{idx}}" data-key="${{k}}" value="${{safeVal}}"></td></tr>`;
+    }}
+    const notes = [...rec.errors.map(e => `خطأ [${{e.field}}]: ${{(e.flags||[]).join(' | ')}}`),
+                   ...rec.warnings.map(w => `تحذير [${{w.field}}]: ${{w.code}} (مقترح: ${{w.ascii_candidate||''}})`),
+                   ...rec.cross_check_issues.map(c => `مطابقة [${{c.field}}]: ${{c.status}}`)];
+    card.innerHTML = `<strong>${{rec.file}}</strong> ${{badges.join('')}}<table>${{rows}}</table>` +
+      (notes.length ? `<div class="notes">${{notes.join('<br>')}}</div>` : '');
+    root.appendChild(card);
+  }});
+}}
+function exportCorrected() {{
+  document.querySelectorAll('input[data-idx]').forEach(inp => {{
+    const i = Number(inp.dataset.idx);
+    RECORDS[i].data[inp.dataset.key] = inp.value === '' ? null : inp.value;
+  }});
+  const out = RECORDS.map(r => ({{ file: r.file, json_file: r.json_file, data: r.data }}));
+  const blob = new Blob([JSON.stringify(out, null, 2)], {{ type: 'application/json;charset=utf-8' }});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'reviewed_corrected.json';
+  a.click();
+}}
+render();
+</script>
+</body>
+</html>
+"""
+    out_html.parent.mkdir(parents=True, exist_ok=True)
+    out_html.write_text(page, encoding="utf-8")
+    print(json.dumps({"output": str(out_html), "records_included": len(records)}, ensure_ascii=False))
+    return 0
+
+
+def cmd_setup_script(args: argparse.Namespace) -> int:
+    """Generate a ready-to-run shell/PowerShell setup script for the selected hardware profile."""
+    profile = args.profile or "balanced"
+    cfg = PROFILES[profile]
+    models = sorted({cfg["ocr"], cfg["extract"], cfg["translate"], cfg["arabize"]})
+    fmt = args.format
+    if fmt == "ps1":
+        lines = [
+            f"# strict-data-entry local AI setup (profile: {profile} — {cfg['description']})",
+            "if (-not (Get-Command ollama -ErrorAction SilentlyContinue)) {",
+            "  Write-Host 'Install Ollama from https://ollama.com/download' -ForegroundColor Yellow",
+            "  exit 1",
+            "}",
+            *[f"ollama pull {m}" for m in models],
+            "python -m pip install --upgrade PyMuPDF openpyxl python-docx Pillow",
+            "Write-Host 'Done! Verify with: python scripts/strict_entry.py local-ai --profile "
+            + profile
+            + " status' -ForegroundColor Green",
+        ]
+    else:
+        lines = [
+            "#!/usr/bin/env bash",
+            "set -euo pipefail",
+            f"# strict-data-entry local AI setup (profile: {profile} — {cfg['description']})",
+            "if ! command -v ollama >/dev/null 2>&1; then",
+            "  echo 'Install Ollama from https://ollama.com/download' >&2",
+            "  exit 1",
+            "fi",
+            *[f"ollama pull {m}" for m in models],
+            "python3 -m pip install --upgrade PyMuPDF openpyxl python-docx Pillow",
+            "command -v tesseract >/dev/null 2>&1 || echo 'Optional CPU fallback: sudo apt-get install -y tesseract-ocr tesseract-ocr-eng tesseract-ocr-ara'",
+            f"echo 'Done! Verify with: python3 scripts/strict_entry.py local-ai --profile {profile} status'",
+        ]
+    script_text = "\n".join(lines) + "\n"
+    _write_output(script_text, args.output)
+    return 0
+
+
 def _add_pipeline_common_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--ocr-model", help="Ollama VLM model for OCR (overrides --profile).")
     p.add_argument("--extract-model", help="Ollama model for JSON extraction (overrides --profile).")
@@ -1392,6 +1565,19 @@ def build_parser() -> argparse.ArgumentParser:
     p_batch.add_argument("--export-xlsx", help="Optional path to export all batch rows as text-safe Excel (.xlsx).")
     _add_pipeline_common_args(p_batch)
     p_batch.set_defaults(func=cmd_batch)
+
+    # review-html
+    p_rev = sub.add_parser("review-html", help="Generate an interactive RTL Arabic HTML review page from batch output.")
+    p_rev.add_argument("batch_dir", help="Batch output directory containing *.json and *.json.audit.json files.")
+    p_rev.add_argument("--all", action="store_true", help="Include clean records as well as flagged ones.")
+    p_rev.add_argument("--output", "-o", help="Output HTML file path (default: <batch_dir>/review.html).")
+    p_rev.set_defaults(func=cmd_review_html)
+
+    # setup-script
+    p_setup = sub.add_parser("setup-script", help="Generate a shell (.sh) or PowerShell (.ps1) setup script for a profile.")
+    p_setup.add_argument("--format", choices=("sh", "ps1"), default="sh", help="Output script format (default: sh).")
+    p_setup.add_argument("--output", "-o", help="Optional output file path (stdout if omitted).")
+    p_setup.set_defaults(func=cmd_setup_script)
 
     return parser
 
